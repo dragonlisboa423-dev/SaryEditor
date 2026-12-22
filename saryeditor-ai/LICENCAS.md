@@ -27,3 +27,7 @@ O Blender 4.3.2 foi usado para criar a cena e renderizar os quadros. O código-f
 ## Poly Haven e ambientCG
 
 Cada item registra a página de origem e o identificador de licença `CC0-1.0`. O manifesto e o arquivo `LICENSES.txt` acompanham o pacote de biblioteca. O crédito **Poly Haven** aparece junto dos resultados e do acervo. O uso da API segue termos próprios do provedor. [Licença Poly Haven](https://polyhaven.com/license) · [Termos da API Poly Haven](https://github.com/Poly-Haven/Public-API/blob/master/ToS.md) · [Licença ambientCG](https://docs.ambientcg.com/license/)
+
+## Acervo Quaternius
+
+Os arquivos distribuídos em `assets/quaternius/` são modelos CC0 do Quaternius. As origens e os espelhos usados estão fixados no manifesto. Os objetos da demonstração “A aranha e o passarinho” foram criados proceduralmente no próprio SaryEditor. [Inventário dos modelos](assets/quaternius/README.md)

@@ -36,3 +36,9 @@ Recrie os três demos do estúdio com `python -m scripts.make_demos` e `python -
 Abra **Recursos → Buscar online**, selecione Poly Haven ou ambientCG e filtre por modelo, textura PBR ou HDRI. Escolha a resolução e o formato e adicione as variantes ao lote. A aba **No computador** reúne os arquivos baixados, a origem e a licença de cada item. Ela também exporta um item ou a biblioteca inteira como um ZIP com manifesto.
 
 Use **Importar para a cena** para associar o recurso à cena ativa. O Inspetor pode renderizar esses recursos como uma imagem no Blender e enviá-la à biblioteca de mídia do editor. Em **Prompt**, o Ollama pode selecionar recursos já baixados para uma cena ou durante a criação do roteiro.
+
+## Geração procedural de vídeo 3D
+
+Em **Prompt**, use **Gerar vídeo 3D** para renderizar a cena de uma aranha subindo em uma árvore, com passarinho opcional. O editor cria o MP4 com o Blender e deixa o vídeo pronto para abrir na linha do tempo. **Gerar roteiro** continua disponível para planejar outros vídeos com Ollama. [Ver o MP4 de exemplo](demos/aranha-na-arvore/video.mp4)
+
+A biblioteca inclui 176 modelos Quaternius CC0 de cinco pacotes de natureza e animais. Eles aparecem em **Recursos → No computador** e podem ser usados offline. [Manifesto e fontes](assets/quaternius/README.md)

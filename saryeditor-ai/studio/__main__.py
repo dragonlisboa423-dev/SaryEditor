@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import ai, asset_providers, resource_preview
+from . import ai, asset_providers, resource_preview, video3d
 from .asset_library import Library
 from .engine import FORMATS, MEDIA_ID, dependencies, dimensions, frame, parse_source, piper_model, png, project
 from .render import Cancelled, Render
@@ -101,8 +101,11 @@ class Store:
     def submit(self, data, fmt, height):
         if fmt not in FORMATS or height not in (360, 720, 1080, 1440, 2160):
             raise ValueError("Formato ou resolução inválidos.")
+        return self.enqueue(data, fmt, height)
+
+    def enqueue(self, data, fmt, height):
         key = uuid.uuid4().hex
-        filetype = "zip" if fmt == "png" else fmt
+        filetype = {"png": "zip", "video3d": "mp4"}.get(fmt, fmt)
         with self.lock, self.connect() as db:
             db.execute("INSERT INTO jobs(id,title,format,height,status,progress,message,filename,source) "
                        "VALUES (?,?,?,?,'na fila',0,'Aguardando executor',?,?)",
@@ -130,6 +133,31 @@ class Store:
             if self.job(key)["status"] == "na fila":
                 self.status(key, "cancelado", 0, "Cancelado pelo usuário.")
 
+    def generate_video(self, job, event):
+        key = job["id"]
+        plan = json.loads(job["source"])
+        with tempfile.TemporaryDirectory(dir=self.output, prefix="video3d-") as staging:
+            directory = Path(staging)
+            output = directory / "animation.mp4"
+            renderer = Render({"ratio": "16:9"}, 360, "mp4", self.media, output,
+                              lambda p, m: self.status(key, "renderizando", p, m), event)
+            video3d.render(renderer, plan, directory)
+            renderer.check()
+            with output.open("rb") as clip:
+                asset = self.import_asset(plan["title"] + ".mp4", (output.stat().st_size, clip))
+            try:
+                renderer.check()
+                self.save(key, {"title": plan["title"], "fps": plan["fps"], "captions": False, "scenes": [
+                    {"title": plan["title"], "kind": "video", "duration": asset["duration"], "media": asset["id"]}
+                ]})
+            except Exception:
+                with self.connect() as db:
+                    db.execute("DELETE FROM assets WHERE id=?", (asset["id"],))
+                (self.media / asset["id"]).unlink(missing_ok=True)
+                raise
+            with self.connect() as db:
+                db.execute("UPDATE jobs SET filename=? WHERE id=?", (asset["id"], key))
+
     def worker(self):
         while True:
             key = self.tasks.get()
@@ -140,10 +168,13 @@ class Store:
                     if event.is_set():
                         continue
                     self.status(key, "renderizando", 0, "Preparando exportação")
-                renderer = Render(json.loads(job["source"]), job["height"], job["format"],
-                                  self.media, self.output / job["filename"],
-                                  lambda p, m: self.status(key, "renderizando", p, m), event)
-                renderer.run()
+                if job["format"] == "video3d":
+                    self.generate_video(job, event)
+                else:
+                    renderer = Render(json.loads(job["source"]), job["height"], job["format"],
+                                      self.media, self.output / job["filename"],
+                                      lambda p, m: self.status(key, "renderizando", p, m), event)
+                    renderer.run()
                 self.status(key, "concluído", 100, "Arquivo disponível")
             except Cancelled:
                 self.status(key, "cancelado", 0, "Cancelado pelo usuário.")
@@ -326,7 +357,8 @@ class Handler(BaseHTTPRequestHandler):
             if job["status"] != "concluído":
                 raise FileNotFoundError("Exportação indisponível.")
             extension = Path(job["filename"]).suffix
-            return self.file(self.store.output / job["filename"], job["title"] + extension)
+            folder = self.store.media if job["format"] == "video3d" else self.store.output
+            return self.file(folder / job["filename"], job["title"] + extension)
         if route == "/api/backup":
             with tempfile.TemporaryDirectory(prefix="backup-", dir=self.store.folder) as folder:
                 return self.file(self.store.backup(Path(folder)), "sary-backup.zip")
@@ -425,6 +457,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.response(demo(body["slug"]))
         if route == "/api/code":
             return self.response(parse_source(body["source"], body["language"]))
+        if route == "/api/generate/video":
+            plan = video3d.plan(body.get("prompt", ""))
+            video3d.prerequisites()
+            return self.response({"id": self.store.enqueue(plan, "video3d", 360)}, 202)
         if route == "/api/generate":
             data = ai.generate(body)
             if body.get("select_resources") is True:
@@ -468,7 +504,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.response({"ok": True})
         if route == "/api/render/retry":
             job = self.store.job(body["id"])
-            return self.response({"id": self.store.submit(json.loads(job["source"]), job["format"], job["height"])}, 202)
+            submission = self.store.enqueue if job["format"] == "video3d" else self.store.submit
+            return self.response({"id": submission(json.loads(job["source"]), job["format"], job["height"])}, 202)
         if route == "/api/assets/update":
             with self.store.connect() as db:
                 db.execute("UPDATE assets SET license=?,favorite=? WHERE id=?",
@@ -501,7 +538,9 @@ def main():
             parser.error("Instale o pacote desktop pywebview seguindo INSTALACAO.md.")
         if args.host != "127.0.0.1":
             parser.error("A janela desktop requer loopback.")
-    server = Server((args.host, 0 if args.desktop else args.port), Store(args.data), args.preview_host)
+    store = Store(args.data)
+    store.resources.seed_quaternius(ROOT / "assets" / "quaternius")
+    server = Server((args.host, 0 if args.desktop else args.port), store, args.preview_host)
     try:
         if args.desktop:
             threading.Thread(target=server.serve_forever, daemon=True).start()

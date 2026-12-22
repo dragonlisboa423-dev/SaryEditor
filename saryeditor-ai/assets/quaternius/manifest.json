@@ -1,0 +1,3040 @@
+[
+  {
+    "identifier": "quaternius-acer",
+    "title": "Bordo estilizado",
+    "kind": "model",
+    "tags": [
+      "tree",
+      "árvore",
+      "floresta"
+    ],
+    "source": "https://quaternius.com/packs/ultimatestylizednature.html",
+    "files": [
+      {
+        "path": "MapleTree_1.gltf",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/MapleTree_1.gltf"
+      },
+      {
+        "path": "MapleTree_1.bin",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/MapleTree_1.bin"
+      },
+      {
+        "path": "MapleTree_Bark.jpg",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/MapleTree_Bark.jpg"
+      },
+      {
+        "path": "MapleTree_Bark_Normal.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/MapleTree_Bark_Normal.png"
+      },
+      {
+        "path": "MapleTree_Leaves.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/MapleTree_Leaves.png"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-betula",
+    "title": "Bétula estilizada",
+    "kind": "model",
+    "tags": [
+      "tree",
+      "árvore",
+      "floresta"
+    ],
+    "source": "https://quaternius.com/packs/ultimatestylizednature.html",
+    "files": [
+      {
+        "path": "BirchTree_1.gltf",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/BirchTree_1.gltf"
+      },
+      {
+        "path": "BirchTree_1.bin",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/BirchTree_1.bin"
+      },
+      {
+        "path": "BirchTree_Bark.jpg",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/BirchTree_Bark.jpg"
+      },
+      {
+        "path": "BirchTree_Bark_Normal.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/BirchTree_Bark_Normal.png"
+      },
+      {
+        "path": "BirchTree_Leaves.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/BirchTree_Leaves.png"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-arbusto",
+    "title": "Arbusto com flores",
+    "kind": "model",
+    "tags": [
+      "flowers",
+      "bush",
+      "arbusto"
+    ],
+    "source": "https://quaternius.com/packs/ultimatestylizednature.html",
+    "files": [
+      {
+        "path": "Bush_Flowers.gltf",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/Bush_Flowers.gltf"
+      },
+      {
+        "path": "Bush_Flowers.bin",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/Bush_Flowers.bin"
+      },
+      {
+        "path": "Bush_Leaves.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/Bush_Leaves.png"
+      },
+      {
+        "path": "Flowers.png",
+        "source": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/stylized-nature-pack/glTF/Flowers.png"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-lobo",
+    "title": "Lobo animado",
+    "kind": "model",
+    "tags": [
+      "animal",
+      "lobo",
+      "wolf",
+      "animated"
+    ],
+    "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+    "files": [
+      {
+        "path": "Wolf.glb",
+        "source": "https://raw.githubusercontent.com/mpark070/blender-render-farm/6d86ea851d1e999a735a28766df8e756f3e00c78/studio/blender/animals/Wolf.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-husky",
+    "title": "Husky animado",
+    "kind": "model",
+    "tags": [
+      "animal",
+      "cão",
+      "dog",
+      "animated"
+    ],
+    "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+    "files": [
+      {
+        "path": "Husky.glb",
+        "source": "https://raw.githubusercontent.com/mpark070/blender-render-farm/6d86ea851d1e999a735a28766df8e756f3e00c78/studio/blender/animals/Husky.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-armoredcatfish",
+    "title": "Cascudo animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "ArmoredCatfish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "ArmoredCatfish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/ArmoredCatfish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-betta",
+    "title": "Betta animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Betta",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Betta.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Betta.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-bluegoldfish",
+    "title": "Peixe-dourado azul animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "BlueGoldfish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "BlueGoldfish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/BlueGoldfish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-bluetang",
+    "title": "Cirurgião azul animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "BlueTang",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "BlueTang.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/BlueTang.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-cardinalfish",
+    "title": "Peixe-cardeal animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "CardinalFish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "CardinalFish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/CardinalFish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-clownfish",
+    "title": "Peixe-palhaço animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Clownfish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Clownfish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Clownfish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-flowerhorn",
+    "title": "Flowerhorn animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "FlowerHorn",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "FlowerHorn.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/FlowerHorn.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-goldfish",
+    "title": "Peixe-dourado animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Goldfish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Goldfish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Goldfish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-koi",
+    "title": "Carpa koi animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Koi",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Koi.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Koi.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-lionfish",
+    "title": "Peixe-leão animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Lionfish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Lionfish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Lionfish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-mandarinfish",
+    "title": "Peixe-mandarim animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "MandarinFish",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "MandarinFish.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/MandarinFish.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-moorishidol",
+    "title": "Ídolo-mourisco animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "MoorishIdol",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "MoorishIdol.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/MoorishIdol.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-royalgramma",
+    "title": "Gramma-real animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "RoyalGramma",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "RoyalGramma.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/RoyalGramma.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-tetra",
+    "title": "Tetra animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "Tetra",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "Tetra.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/Tetra.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-yellowtang",
+    "title": "Cirurgião amarelo animado",
+    "kind": "model",
+    "tags": [
+      "peixe",
+      "YellowTang",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animatedfish.html",
+    "files": [
+      {
+        "path": "YellowTang.glb",
+        "source": "https://raw.githubusercontent.com/BroPilot-AI/PolyQuarium/02f3fb728021417bf2046ba92ee9ff6d9869c0e8/assets/fish/YellowTang.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-apatosaurus",
+    "title": "Apatossauro animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "Apatosaurus",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "Apatosaurus.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/Apatosaurus.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-parasaurolophus",
+    "title": "Parassaurolofo animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "Parasaurolophus",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "Parasaurolophus.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/Parasaurolophus.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-stegosaurus",
+    "title": "Estegossauro animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "Stegosaurus",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "Stegosaurus.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/Stegosaurus.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-trex",
+    "title": "Tiranossauro rex animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "TRex",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "TRex.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/TRex.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-triceratops",
+    "title": "Tricerátopo animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "Triceratops",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "Triceratops.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/Triceratops.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-velociraptor",
+    "title": "Velociraptor animado",
+    "kind": "model",
+    "tags": [
+      "dinossauro",
+      "Velociraptor",
+      "animado"
+    ],
+    "source": "https://quaternius.com/packs/animateddinosaurs.html",
+    "files": [
+      {
+        "path": "Velociraptor.glb",
+        "source": "https://raw.githubusercontent.com/SGTpepperoni94/quaternius-dinosaur-kit/e6a974b2bf9db6999c20d54a31cb2b7cb88a43b9/models/Velociraptor.glb"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-1",
+    "title": "Birch Tree 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-2",
+    "title": "Birch Tree 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-3",
+    "title": "Birch Tree 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-4",
+    "title": "Birch Tree 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-5",
+    "title": "Birch Tree 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-autumn-1",
+    "title": "Birch Tree Autumn 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Autumn 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Autumn_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-autumn-2",
+    "title": "Birch Tree Autumn 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Autumn 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Autumn_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-autumn-3",
+    "title": "Birch Tree Autumn 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Autumn 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Autumn_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-autumn-4",
+    "title": "Birch Tree Autumn 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Autumn 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Autumn_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-autumn-5",
+    "title": "Birch Tree Autumn 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Autumn 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Autumn_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-1",
+    "title": "Birch Tree Dead 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-2",
+    "title": "Birch Tree Dead 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-3",
+    "title": "Birch Tree Dead 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-4",
+    "title": "Birch Tree Dead 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-5",
+    "title": "Birch Tree Dead 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-snow-1",
+    "title": "Birch Tree Dead Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-snow-2",
+    "title": "Birch Tree Dead Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-snow-3",
+    "title": "Birch Tree Dead Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-snow-4",
+    "title": "Birch Tree Dead Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-dead-snow-5",
+    "title": "Birch Tree Dead Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Dead Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Dead_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-snow-1",
+    "title": "Birch Tree Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-snow-2",
+    "title": "Birch Tree Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-snow-3",
+    "title": "Birch Tree Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-snow-4",
+    "title": "Birch Tree Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-birchtree-snow-5",
+    "title": "Birch Tree Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Birch Tree Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BirchTree_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bushberries-1",
+    "title": "Bush Berries 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush Berries 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BushBerries_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bushberries-2",
+    "title": "Bush Berries 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush Berries 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "BushBerries_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bush-1",
+    "title": "Bush 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Bush_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bush-2",
+    "title": "Bush 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Bush_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bush-snow-1",
+    "title": "Bush Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Bush_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-bush-snow-2",
+    "title": "Bush Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Bush Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Bush_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactusflower-1",
+    "title": "Cactus Flower 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus Flower 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CactusFlower_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactusflowers-2",
+    "title": "Cactus Flowers 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus Flowers 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CactusFlowers_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactusflowers-3",
+    "title": "Cactus Flowers 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus Flowers 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CactusFlowers_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactusflowers-4",
+    "title": "Cactus Flowers 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus Flowers 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CactusFlowers_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactusflowers-5",
+    "title": "Cactus Flowers 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus Flowers 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CactusFlowers_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactus-1",
+    "title": "Cactus 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Cactus_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactus-2",
+    "title": "Cactus 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Cactus_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactus-3",
+    "title": "Cactus 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Cactus_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactus-4",
+    "title": "Cactus 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Cactus_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-cactus-5",
+    "title": "Cactus 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Cactus 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Cactus_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-1",
+    "title": "Common Tree 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-2",
+    "title": "Common Tree 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-3",
+    "title": "Common Tree 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-4",
+    "title": "Common Tree 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-5",
+    "title": "Common Tree 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-autumn-1",
+    "title": "Common Tree Autumn 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Autumn 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Autumn_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-autumn-2",
+    "title": "Common Tree Autumn 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Autumn 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Autumn_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-autumn-3",
+    "title": "Common Tree Autumn 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Autumn 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Autumn_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-autumn-4",
+    "title": "Common Tree Autumn 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Autumn 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Autumn_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-autumn-5",
+    "title": "Common Tree Autumn 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Autumn 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Autumn_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-1",
+    "title": "Common Tree Dead 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-2",
+    "title": "Common Tree Dead 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-3",
+    "title": "Common Tree Dead 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-4",
+    "title": "Common Tree Dead 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-5",
+    "title": "Common Tree Dead 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-snow-1",
+    "title": "Common Tree Dead Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-snow-2",
+    "title": "Common Tree Dead Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-snow-3",
+    "title": "Common Tree Dead Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-snow-4",
+    "title": "Common Tree Dead Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-dead-snow-5",
+    "title": "Common Tree Dead Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Dead Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Dead_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-snow-1",
+    "title": "Common Tree Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-snow-2",
+    "title": "Common Tree Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-snow-3",
+    "title": "Common Tree Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-snow-4",
+    "title": "Common Tree Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-commontree-snow-5",
+    "title": "Common Tree Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Common Tree Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "CommonTree_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-corn-1",
+    "title": "Corn 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Corn 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Corn_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-corn-2",
+    "title": "Corn 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Corn 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Corn_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-flowers",
+    "title": "Flowers",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Flowers"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Flowers.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-grass",
+    "title": "Grass",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Grass"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Grass.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-grass-2",
+    "title": "Grass 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Grass 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Grass_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-grass-short",
+    "title": "Grass Short",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Grass Short"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Grass_Short.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-lilypad",
+    "title": "Lilypad",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Lilypad"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Lilypad.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-palmtree-1",
+    "title": "Palm Tree 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Palm Tree 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PalmTree_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-palmtree-2",
+    "title": "Palm Tree 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Palm Tree 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PalmTree_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-palmtree-3",
+    "title": "Palm Tree 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Palm Tree 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PalmTree_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-palmtree-4",
+    "title": "Palm Tree 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Palm Tree 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PalmTree_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-1",
+    "title": "Pine Tree 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-2",
+    "title": "Pine Tree 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-3",
+    "title": "Pine Tree 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-4",
+    "title": "Pine Tree 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-5",
+    "title": "Pine Tree 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-autumn-1",
+    "title": "Pine Tree Autumn 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Autumn 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Autumn_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-autumn-2",
+    "title": "Pine Tree Autumn 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Autumn 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Autumn_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-autumn-3",
+    "title": "Pine Tree Autumn 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Autumn 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Autumn_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-autumn-4",
+    "title": "Pine Tree Autumn 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Autumn 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Autumn_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-autumn-5",
+    "title": "Pine Tree Autumn 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Autumn 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Autumn_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-snow-1",
+    "title": "Pine Tree Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-snow-2",
+    "title": "Pine Tree Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-snow-3",
+    "title": "Pine Tree Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-snow-4",
+    "title": "Pine Tree Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-pinetree-snow-5",
+    "title": "Pine Tree Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Pine Tree Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "PineTree_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-plant-1",
+    "title": "Plant 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Plant 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Plant_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-plant-2",
+    "title": "Plant 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Plant 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Plant_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-plant-3",
+    "title": "Plant 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Plant 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Plant_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-plant-4",
+    "title": "Plant 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Plant 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Plant_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-plant-5",
+    "title": "Plant 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Plant 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Plant_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-1",
+    "title": "Rock 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-2",
+    "title": "Rock 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-3",
+    "title": "Rock 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-4",
+    "title": "Rock 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-5",
+    "title": "Rock 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-6",
+    "title": "Rock 6",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 6"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_6.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-7",
+    "title": "Rock 7",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock 7"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_7.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-1",
+    "title": "Rock Moss 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-2",
+    "title": "Rock Moss 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-3",
+    "title": "Rock Moss 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-4",
+    "title": "Rock Moss 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-5",
+    "title": "Rock Moss 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-6",
+    "title": "Rock Moss 6",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 6"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_6.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-moss-7",
+    "title": "Rock Moss 7",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Moss 7"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Moss_7.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-1",
+    "title": "Rock Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-2",
+    "title": "Rock Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-3",
+    "title": "Rock Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-4",
+    "title": "Rock Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-5",
+    "title": "Rock Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-6",
+    "title": "Rock Snow 6",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 6"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_6.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-rock-snow-7",
+    "title": "Rock Snow 7",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Rock Snow 7"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Rock_Snow_7.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-treestump",
+    "title": "Tree Stump",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Tree Stump"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "TreeStump.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-treestump-moss",
+    "title": "Tree Stump Moss",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Tree Stump Moss"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "TreeStump_Moss.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-treestump-snow",
+    "title": "Tree Stump Snow",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Tree Stump Snow"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "TreeStump_Snow.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-wheat",
+    "title": "Wheat",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Wheat"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Wheat.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-1",
+    "title": "Willow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-2",
+    "title": "Willow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-3",
+    "title": "Willow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-4",
+    "title": "Willow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-5",
+    "title": "Willow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-autumn-1",
+    "title": "Willow Autumn 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Autumn 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Autumn_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-autumn-2",
+    "title": "Willow Autumn 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Autumn 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Autumn_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-autumn-3",
+    "title": "Willow Autumn 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Autumn 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Autumn_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-autumn-4",
+    "title": "Willow Autumn 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Autumn 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Autumn_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-autumn-5",
+    "title": "Willow Autumn 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Autumn 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Autumn_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-1",
+    "title": "Willow Dead 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-2",
+    "title": "Willow Dead 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-3",
+    "title": "Willow Dead 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-4",
+    "title": "Willow Dead 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-5",
+    "title": "Willow Dead 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-snow-1",
+    "title": "Willow Dead Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-snow-2",
+    "title": "Willow Dead Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-snow-3",
+    "title": "Willow Dead Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-snow-4",
+    "title": "Willow Dead Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-dead-snow-5",
+    "title": "Willow Dead Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Dead Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Dead_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-snow-1",
+    "title": "Willow Snow 1",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Snow 1"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Snow_1.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-snow-2",
+    "title": "Willow Snow 2",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Snow 2"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Snow_2.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-snow-3",
+    "title": "Willow Snow 3",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Snow 3"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Snow_3.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-snow-4",
+    "title": "Willow Snow 4",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Snow 4"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Snow_4.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-willow-snow-5",
+    "title": "Willow Snow 5",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Willow Snow 5"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "Willow_Snow_5.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-woodlog",
+    "title": "Wood Log",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Wood Log"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "WoodLog.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-woodlog-moss",
+    "title": "Wood Log Moss",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Wood Log Moss"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "WoodLog_Moss.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  },
+  {
+    "identifier": "quaternius-nature-woodlog-snow",
+    "title": "Wood Log Snow",
+    "kind": "model",
+    "tags": [
+      "natureza",
+      "floresta",
+      "Wood Log Snow"
+    ],
+    "source": "https://quaternius.com/packs/ultimatenature.html",
+    "files": [
+      {
+        "path": "WoodLog_Snow.fbx",
+        "source": "https://raw.githubusercontent.com/sigco3111/assets-3d-lowpoly/9cf458ff367787dae00fac126815e6bccea1037d/ultimate-nature-pack/ultimate-nature-pack-part1.zip"
+      }
+    ]
+  }
+]

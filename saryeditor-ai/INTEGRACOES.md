@@ -29,3 +29,9 @@ O adaptador do Poly Haven usa `/assets`, `/info/{id}` e `/files/{id}`, incluindo
 A variante é identificada por origem, identificador e formato/resolução. A mesma variante e arquivos compartilhados já concluídos são reutilizados. Arquivos parciais têm diretórios temporários, e o catálogo é publicado somente após os arquivos completos. O ZIP contém `manifest.json`, `LICENSES.txt`, prévias disponíveis e os arquivos com seus caminhos relativos. O backup do workspace inclui o catálogo e os arquivos locais associados.
 
 Cada cena pode referenciar um modelo, um material e um HDRI. O Ollama recebe uma lista limitada de recursos locais por cena e a aplicação valida os IDs e categorias retornados antes de salvar. O Blender recebe apenas os caminhos preparados pelo SaryEditor, é iniciado com a execução automática desabilitada e usa um diretório temporário para preparar arquivos. O importador de composição verifica os caminhos e limites dos ZIPs antes de extrair formatos de mídia reconhecidos. A composição atual produz um PNG para o fluxo de edição existente. As referências 3D continuam no projeto para futuras composições.
+
+## Motor procedural de vídeo 3D
+
+O endpoint `POST /api/generate/video` aceita uma descrição e monta um plano declarativo limitado à cena da aranha na árvore, com ou sem passarinho. A fila do workspace aciona um script Blender do próprio aplicativo com execução automática de scripts desabilitada. O FFmpeg codifica o MP4, e o editor registra o clipe como mídia de um projeto novo. Os projetos antigos continuam acessíveis pelo mesmo workspace.
+
+O catálogo Quaternius distribuído com o aplicativo é instalado localmente ao iniciar. Arquivos compartilhados são registrados por conteúdo e reaproveitados. O inventário inclui a página de origem pública e a cópia exata usada.

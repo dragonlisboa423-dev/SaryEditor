@@ -76,6 +76,7 @@ function App() {
   const [models,setModels]=useState<string[]>([])
   const [model,setModel]=useState('')
   const [selectResources,setSelectResources]=useState(false)
+  const [videoJob,setVideoJob]=useState('')
   const [renderingResources,setRenderingResources]=useState(false)
   const selectionContext=useRef({id,index,data})
   selectionContext.current={id,index,data}
@@ -100,6 +101,8 @@ function App() {
   const latestSave=useRef(0)
 
   const scene=data.scenes[index]
+  const generatedVideo=jobs.find(job=>job.id===videoJob) ?? jobs.find(job=>job.format==='video3d')
+  const generatingVideo=generatedVideo?.status==='na fila'||generatedVideo?.status==='renderizando'
   const total=data.scenes.reduce((sum, item)=>sum+item.duration,0)
   const starts=data.scenes.map((_,i)=>data.scenes.slice(0,i).reduce((sum,item)=>sum+item.duration,0))
   const localTime=Math.max(0,position-(starts[index]||0))
@@ -345,6 +348,23 @@ function App() {
     try {const items=await api<string[]>('models');setModels(items);setModel(items[0]||'');if(!items.length)alert('Instale um modelo no Ollama para começar.')}
     catch(error){alert(error)}
   }
+  async function generateVideo(){
+    setBusy(true)
+    try {
+      const result=await api<{id:string}>('generate/video',{prompt})
+      setVideoJob(result.id)
+      await refreshJobs()
+    } catch(error) {alert(error)}
+    finally {setBusy(false)}
+  }
+  async function openGeneratedVideo(key:string){
+    try {
+      const [generated,items]=await Promise.all([api<Project>('projects/'+key),api<Summary[]>('projects')])
+      setProjects(items)
+      open(key,generated)
+      await refreshAssets()
+    } catch(error) {alert(error)}
+  }
   async function generate(){
     setBusy(true)
     try{
@@ -458,15 +478,32 @@ function App() {
         <ResourceLibrary active={dock==='resources'} attached={scene ? scene.resources ?? {} : undefined}
           onImport={(kind, resource)=>editScene({resources:{...scene.resources,[kind]:resource}})}/>
         {dock==='prompt'&&<div className="dock-content form">
-          <label>Instruções<textarea rows={7} aria-label="Instruções do vídeo" placeholder="Ex.: explique fotossíntese para alunos do ensino fundamental em três cenas." value={prompt} onChange={e=>setPrompt(e.target.value)}/></label>
-          <label>Modelo Ollama<select value={model} onChange={e=>setModel(e.target.value)}><option value="">Selecione um modelo</option>{models.map(name=><option key={name}>{name}</option>)}</select></label>
+          <label>Instruções<textarea rows={7} aria-label="Instruções do vídeo" placeholder="Ex.: uma aranha subindo em uma árvore com um passarinho olhando." value={prompt} onChange={e=>setPrompt(e.target.value)}/></label>
+          <button className="primary wide" disabled={busy||!prompt.trim()||generatingVideo}
+            onClick={generateVideo}><Film size={15}/> Gerar vídeo 3D</button>
+          <p className="muted">Animação procedural no Blender. Cena disponível: aranha subindo em uma árvore, com passarinho opcional.</p>
+          {generatedVideo&&<div className="asset form" role="status">
+            <strong>{generatedVideo.title}</strong>
+            <span>{generatedVideo.message}</span>
+            {generatingVideo&&<button className="secondary wide" onClick={()=>
+              api('render/cancel',{id:generatedVideo.id}).then(refreshJobs).catch(alert)}>Cancelar geração</button>}
+            {generatedVideo.status==='concluído'&&<>
+              <button className="secondary wide" onClick={()=>openGeneratedVideo(generatedVideo.id)}>
+                Abrir vídeo na linha do tempo
+              </button>
+              <a className="secondary resource-download" href={'/api/download/'+generatedVideo.id} download>
+                <Download size={15}/> Baixar MP4
+              </a>
+            </>}
+          </div>}
+          <label>Modelo Ollama para roteiro<select value={model} onChange={e=>setModel(e.target.value)}><option value="">Selecione um modelo</option>{models.map(name=><option key={name}>{name}</option>)}</select></label>
           <button className="secondary wide" onClick={listModels}>Buscar modelos locais</button>
           <button className="secondary wide" disabled={busy||!model||!scene} onClick={suggestSceneResources}>
             <Sparkles size={15}/> Selecionar recursos para esta cena
           </button>
           <label className="check"><input type="checkbox" checked={selectResources}
             onChange={event=>setSelectResources(event.target.checked)}/> Selecionar recursos da biblioteca offline</label>
-          <button className="primary wide" disabled={busy||!prompt.trim()||!model} onClick={generate}><Sparkles size={15}/>{busy?'Gerando…':'Gerar projeto'}</button>
+          <button className="primary wide" disabled={busy||!prompt.trim()||!model} onClick={generate}><Sparkles size={15}/>{busy?'Gerando…':'Gerar roteiro'}</button>
         </div>}
         {dock==='code'&&<div className="dock-content form code-dock">
           <label>Linguagem<select value={lang} onChange={e=>{setLang(e.target.value);setCode(pretty(data,e.target.value))}}><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="py">Python</option><option value="json">JSON / Sary</option></select></label>

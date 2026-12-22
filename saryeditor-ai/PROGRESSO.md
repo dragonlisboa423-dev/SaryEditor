@@ -57,3 +57,9 @@
 - A aba Voz reproduz no navegador o WAV sintetizado pelo mesmo motor da exportação. Projetos novos gerados pelo Ollama pedem texto de narração e idioma por cena. Projetos existentes podem copiar a legenda para a narração.
 - O Chromium reproduziu e pausou a fala em inglês (Flite) e em português brasileiro (eSpeak NG) e baixou um MP4 com faixa AAC e sinal de áudio em cada idioma.
 - Na suíte Python, 18 testes passaram, incluindo importação, corte e exportação de vídeo. O teste específico do modelo Piper Faber foi pulado porque o proxy bloqueou o acesso ao modelo.
+
+## Geração de vídeo 3D e modelos baixados
+
+- O prompt da aranha na árvore com passarinho gerou um clipe no Blender. No Chromium, o projeto abriu com o vídeo na linha do tempo e reproduziu. O arquivo baixado tem 640 × 360, 60 quadros diferentes, 5 segundos e áudio AAC.
+- Os 176 modelos locais Quaternius vêm de Ultimate Nature, Ultimate Stylized Nature, Ultimate Animated Animals, Animated Dinosaurs e Animated Fish. Os arquivos têm origem e licença no catálogo offline.
+- As APIs Poly Haven e ambientCG e os links diretos de download Quaternius continuaram com HTTP 403 no proxy do ambiente. A seleção de modelos Quaternius foi obtida por cópias documentadas dos pacotes CC0.

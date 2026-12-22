@@ -56,6 +56,36 @@ class Library:
         self.jobs = {}
         self.worker = None
 
+    def seed_quaternius(self, folder):
+        """Register the CC0 files distributed with this build without network requests."""
+        for asset in json.loads((folder / "manifest.json").read_bytes()):
+            identifier = providers.asset_id(asset["identifier"])
+            key = hashlib.sha256(("quaternius:" + identifier).encode()).hexdigest()[:32]
+            record = self.records / (key + ".json")
+            if record.is_file():
+                continue
+            files = []
+            for file in asset["files"]:
+                path = safe_path(file["path"])
+                content = (folder / identifier / path).read_bytes()
+                blob = hashlib.sha256(content).hexdigest()
+                target = self.blob(blob)
+                if not target.is_file():
+                    with tempfile.TemporaryDirectory(dir=self.blobs, prefix="bundled-") as staging:
+                        temporary = Path(staging) / "file"
+                        temporary.write_bytes(content)
+                        temporary.replace(target)
+                files.append({**file, "path": path, "blob": blob, "size": len(content), "md5": ""})
+            format_name = Path(files[0]["path"]).suffix.lstrip(".")
+            preview = folder / identifier / "preview.png"
+            if preview.is_file():
+                shutil.copyfile(preview, self.previews / (key + ".png"))
+            write_json(record, {**asset, "id": key, "provider": "quaternius", "license": providers.CC0,
+                               "license_url": providers.PROVIDERS["quaternius"][1], "thumbnail": "",
+                               "variant": {"key": "original-" + format_name, "resolution": "Original",
+                                           "format": format_name, "size": sum(file["size"] for file in files)},
+                               "files": files})
+
     def get(self, key):
         if not isinstance(key, str) or not RESOURCE_ID.fullmatch(key):
             raise ValueError("Identificador local inválido.")
@@ -194,7 +224,7 @@ class Library:
             provider = item["provider"]
             identifier = providers.asset_id(item["identifier"])
             variant = item["variant"]
-            if provider not in providers.PROVIDERS or not isinstance(variant, str) or not 1 <= len(variant) <= 240:
+            if provider not in providers.HOSTS or not isinstance(variant, str) or not 1 <= len(variant) <= 240:
                 raise ValueError("Variante inválida.")
             requested[(provider, identifier, variant)] = None
         key = uuid.uuid4().hex

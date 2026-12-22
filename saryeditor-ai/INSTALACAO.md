@@ -47,3 +47,7 @@ Para verificar as APIs em uma biblioteca temporária com downloads pequenos, exe
 Em **Voz**, escreva o texto e clique em **Ouvir narração**. Em projetos existentes, **Usar legenda como narração** copia a legenda da cena. A prévia e MP4, WebM e WAV usam o mesmo mecanismo de síntese.
 
 Com o servidor ativo e o Playwright instalado, execute `SARY_CHROMIUM=/usr/bin/chromium .venv/bin/python tests/browser_audio.py`. Para testar a voz portuguesa, acrescente `SARY_TEST_VOICE=pt` ao comando. Use um workspace de teste, pois o script cria um projeto e uma exportação.
+
+## Gerar vídeo 3D local
+
+Instale o Blender no PATH, além de FFmpeg e FFprobe. No Codespaces, use `sudo apt-get update && sudo apt-get install -y blender ffmpeg espeak-ng`. Abra **Prompt**, escreva “uma aranha subindo em uma árvore com um passarinho olhando” e clique em **Gerar vídeo 3D**. Quando o Blender terminar, escolha **Abrir vídeo na linha do tempo** ou **Baixar MP4**. Este motor procedural aceita de 4 a 8 segundos. O Ollama é usado para roteiro e seleção de recursos, e o clipe 3D funciona com Blender local. A narração automática precisa de Piper ou eSpeak NG.

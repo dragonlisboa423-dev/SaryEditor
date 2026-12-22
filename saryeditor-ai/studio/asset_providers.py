@@ -16,6 +16,7 @@ from .engine import string
 PROVIDERS = {
     "polyhaven": ("Poly Haven", "https://polyhaven.com/license"),
     "ambientcg": ("ambientCG", "https://docs.ambientcg.com/license/"),
+    "quaternius": ("Quaternius", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 KINDS = ("model", "texture", "hdri")
 POLY_TYPES = {"model": "models", "texture": "textures", "hdri": "hdris"}
@@ -164,7 +165,7 @@ def poly_metadata(identifier, item, kind):
 
 
 def search(client, provider, kind, query, offset):
-    if provider not in PROVIDERS or kind not in KINDS:
+    if provider not in HOSTS or kind not in KINDS:
         raise ValueError("Selecione uma origem e um tipo de recurso.")
     query = string(query, 100, "Busca").casefold()
     if provider == "ambientcg":

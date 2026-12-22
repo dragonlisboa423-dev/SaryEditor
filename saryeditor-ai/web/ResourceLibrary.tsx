@@ -5,16 +5,18 @@ import {api} from './api'
 export type ResourceKind = 'model' | 'texture' | 'hdri'
 export type SceneResources = Partial<Record<ResourceKind, string>>
 type Provider = 'polyhaven' | 'ambientcg'
+type Origin = Provider | 'quaternius'
 type Asset = {
-  provider: Provider; identifier: string; kind: ResourceKind; title: string
+  provider: Origin; identifier: string; kind: ResourceKind; title: string
   tags: string[]; source: string; license: string; license_url: string; thumbnail: string
 }
+type OnlineAsset = Omit<Asset, 'provider'> & {provider: Provider}
 type Variant = {key: string; resolution: string; format: string; size: number; cached?: string}
 type LocalAsset = Asset & {id: string; variant: Variant; files: {path: string; size: number}[]}
 type Choice = {provider: Provider; identifier: string; variant: string; title: string; label: string}
 type Batch = {done: boolean; total: number; results: {identifier: string; id?: string; error?: string}[]}
 
-const providers = {polyhaven: 'Poly Haven', ambientcg: 'ambientCG'}
+const providers = {polyhaven: 'Poly Haven', ambientcg: 'ambientCG', quaternius: 'Quaternius'}
 export const resourceKinds = {model: 'Modelo 3D', texture: 'Textura PBR', hdri: 'Iluminação HDRI'}
 const batchLimit = 12
 const sizeLabel = (size: number) => size > 0 ? ` · ${(size / 1048576).toFixed(1)} MiB` : ''
@@ -49,7 +51,7 @@ export function ResourceLibrary({active, attached, onImport}: {
   const [provider, setProvider] = useState<Provider>('polyhaven')
   const [kind, setKind] = useState<ResourceKind>('model')
   const [query, setQuery] = useState('')
-  const [found, setFound] = useState<Asset[]>([])
+  const [found, setFound] = useState<OnlineAsset[]>([])
   const [page, setPage] = useState<{provider: Provider; kind: ResourceKind; q: string; offset: number; more: boolean}>()
   const [opened, setOpened] = useState('')
   const [variants, setVariants] = useState<Variant[]>([])
@@ -103,14 +105,14 @@ export function ResourceLibrary({active, attached, onImport}: {
     try {
       const params = new URLSearchParams({provider: input.provider, kind: input.kind,
         q: input.q, offset: String(input.offset)})
-      const result = await api<{items: Asset[]; more: boolean}>('resources/search?' + params)
+      const result = await api<{items: OnlineAsset[]; more: boolean}>('resources/search?' + params)
       setFound(previous => more ? [...previous, ...result.items] : result.items)
       setPage({...input, more: result.more})
     } catch (error) {fail(error)}
     finally {setWorking(false)}
   }
 
-  async function open(asset: Asset) {
+  async function open(asset: OnlineAsset) {
     const key = asset.provider + ':' + asset.identifier
     if (opened === key) {setOpened(''); return}
     setOpened(key)
