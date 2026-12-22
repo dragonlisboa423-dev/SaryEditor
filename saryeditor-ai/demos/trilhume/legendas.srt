@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:05,000
+A função y = x² eleva cada entrada ao quadrado.
+
+2
+00:00:05,000 --> 00:00:10,000
+O eixo y divide a parábola em duas metades simétricas.
+
+3
+00:00:10,000 --> 00:00:15,000
+Entradas opostas têm o mesmo quadrado.

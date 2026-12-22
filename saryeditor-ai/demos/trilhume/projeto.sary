@@ -1,0 +1,55 @@
+{
+  "title": "A função quadrática",
+  "ratio": "16:9",
+  "fps": 24,
+  "audio": "",
+  "volume": 0.4,
+  "captions": true,
+  "scenes": [
+    {
+      "title": "A função quadrática",
+      "subtitle": "O gráfico de y = x² é uma parábola.",
+      "eyebrow": "TRILHUME  /  MATEMÁTICA",
+      "caption": "A função y = x² eleva cada entrada ao quadrado.",
+      "narration": "",
+      "voice": "en",
+      "voice_speed": 1,
+      "kind": "graph",
+      "accent": "#7cd9ed",
+      "duration": 5,
+      "trim": 0,
+      "speed": 1,
+      "media": ""
+    },
+    {
+      "title": "Vértice e simetria",
+      "subtitle": "O ponto (0, 0) é o mínimo.",
+      "eyebrow": "TRILHUME  /  MATEMÁTICA",
+      "caption": "O eixo y divide a parábola em duas metades simétricas.",
+      "narration": "",
+      "voice": "en",
+      "voice_speed": 1,
+      "kind": "graph",
+      "accent": "#7cd9ed",
+      "duration": 5,
+      "trim": 0,
+      "speed": 1,
+      "media": ""
+    },
+    {
+      "title": "Valores espelhados",
+      "subtitle": "Para x = −2 e x = 2, y = 4.",
+      "eyebrow": "TRILHUME  /  MATEMÁTICA",
+      "caption": "Entradas opostas têm o mesmo quadrado.",
+      "narration": "",
+      "voice": "en",
+      "voice_speed": 1,
+      "kind": "graph",
+      "accent": "#7cd9ed",
+      "duration": 5,
+      "trim": 0,
+      "speed": 1,
+      "media": ""
+    }
+  ]
+}

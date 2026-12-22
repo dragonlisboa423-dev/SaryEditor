@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.sary/
+__pycache__/
+.venv
+*.pyc
+demos/tartaruga-3d/frames/

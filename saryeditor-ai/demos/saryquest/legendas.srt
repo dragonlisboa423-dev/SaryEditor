@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:06,000
+As plantas capturam a luz para produzir açúcares.
+
+2
+00:00:06,000 --> 00:00:12,000
+A energia da luz sustenta reações que liberam oxigênio a partir da água.
+
+3
+00:00:12,000 --> 00:00:18,000
+O ciclo de Calvin usa energia química para fixar carbono.
