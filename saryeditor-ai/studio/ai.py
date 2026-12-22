@@ -1,5 +1,6 @@
 """Structured storyboard adapter for a local Ollama instance."""
 import json
+import time
 import urllib.request
 
 from .engine import project, string
@@ -31,6 +32,30 @@ def models():
     ]
 
 
+STORYBOARD_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["title", "scenes"],
+    "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 90},
+        "scenes": {
+            "type": "array", "minItems": 2, "maxItems": 8,
+            "items": {
+                "type": "object", "additionalProperties": False,
+                "required": ["title", "caption", "duration", "kind"],
+                "properties": {
+                    "title": {"type": "string", "minLength": 1, "maxLength": 90},
+                    "subtitle": {"type": "string", "maxLength": 180},
+                    "caption": {"type": "string", "maxLength": 500},
+                    "duration": {"type": "number", "minimum": 1, "maximum": 30},
+                    "kind": {"type": "string", "enum": ["motion", "leaf", "graph"]},
+                },
+            },
+        },
+    },
+}
+
+
 def generate(body):
     prompt = string(body.get("prompt", ""), 12000, "Prompt")
     model = string(body.get("model", ""), 200, "Modelo")
@@ -38,15 +63,43 @@ def generate(body):
         raise ValueError("Informe um prompt e selecione um modelo do Ollama.")
     if model not in models():
         raise ValueError("Selecione um modelo baixado e disponível localmente no Ollama.")
-    template = {"title": "Título", "ratio": "16:9", "fps": 24, "scenes": [
-        {"title": "Título da cena", "subtitle": "Linha de apoio", "caption": "Legenda",
-         "duration": 4, "kind": "motion", "accent": "#a786ff"}]}
-    result = call("/api/chat", {"model": model, "stream": False, "format": "json", "options": {"temperature": .3},
-        "messages": [{"role": "system", "content": "Você planeja vídeos com um motor procedural. Responda com um objeto JSON."
-         " Tipos de cena: leaf (folha), graph (parábola fixa), motion (formas geométricas)."
-         " Use textos no idioma solicitado, 2 a 8 cenas e durações positivas em segundos. Siga esta estrutura: "
-         + json.dumps(template, ensure_ascii=False)}, {"role": "user", "content": prompt}]}, timeout=180)
-    return project(json.loads(result["message"]["content"]))
+
+    messages = [
+        {"role": "system", "content":
+         'Planeje um storyboard para o editor procedural SaryEditor. Use o idioma do usuário. '
+         'Responda com um único objeto JSON com title e scenes. Escreva de 2 a 8 cenas distintas, '
+         'cada uma com title, caption, duration em segundos e kind. Use motion para cartões '
+         'animados em geral, leaf para a ilustração botânica e graph para a parábola. '
+         'Descreva as ações na legenda. O motor gera cartões e gráficos procedurais; '
+         'pedidos de 3D devem ser adaptados para um storyboard ilustrativo. '
+         'Exemplo de cena: {"title":"O ambiente","caption":"A câmera apresenta o local.",'
+         '"duration":4,"kind":"motion"}.'},
+        {"role": "user", "content": prompt},
+    ]
+    deadline = time.monotonic() + 170
+    for attempt in range(2):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        result = call("/api/chat", {
+            "model": model, "stream": False, "format": STORYBOARD_SCHEMA,
+            "options": {"temperature": 0, "num_predict": 2048}, "messages": messages,
+        }, timeout=remaining)
+        try:
+            data = json.loads(result["message"]["content"])
+            clean = project(data)
+            if not 2 <= len(clean["scenes"]) <= 8:
+                raise ValueError("Inclua de 2 a 8 cenas.")
+            if any(scene["kind"] not in ("motion", "leaf", "graph") for scene in clean["scenes"]):
+                raise ValueError("Use motion, leaf ou graph nas cenas.")
+            return clean
+        except (KeyError, TypeError, ValueError):
+            if attempt == 0:
+                messages = [*messages, {"role": "user", "content":
+                    "Gere novamente para o pedido anterior. Retorne title e scenes, com "
+                    "exatamente 3 cenas curtas e todos os campos obrigatórios. Use kind motion "
+                    "e duration 4 para cada cena."}]
+    raise ValueError("O Ollama não gerou um roteiro válido. Tente um prompt mais curto ou outro modelo.")
 
 
 def select_resources(data, model, catalog):

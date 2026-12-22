@@ -46,3 +46,8 @@
 - O Blender 4.3.2 renderizou e importou um PNG de 640 × 480 usando o modelo local de tartaruga. O build instalado desabilita a redução de ruído por falta de Open Image Denoise.
 - Downloads reais do Poly Haven e do ambientCG aguardam acesso aos endpoints. O proxy respondeu HTTP 403. A execução com um modelo real do Ollama também está pendente.
 - A suíte anterior depende do modelo de voz Piper para dois testes. O teste de importação/corte falha sem a voz, e o cenário de narração portuguesa é pulado.
+
+## Geração de roteiro pelo Ollama
+
+- A solicitação usa um esquema JSON com título e lista de cenas obrigatórios. Uma resposta fora do formato gera uma segunda tentativa com instruções mais curtas.
+- Três testes do adaptador passaram. No Chromium, o prompt da aranha criou e salvou um projeto depois de uma primeira resposta sem cenas. As respostas do Ollama foram simuladas.
