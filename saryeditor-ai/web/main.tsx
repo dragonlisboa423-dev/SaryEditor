@@ -63,6 +63,7 @@ function App() {
   const [position,setPosition]=useState(0)
   const [playing,setPlaying]=useState(false)
   const [imageUrl,setImageUrl]=useState('')
+  const [voiceClip,setVoiceClip]=useState<{key:string; url?:string; error?:string}>()
   const [dock,setDock]=useState<Dock>('templates')
   const [inspect,setInspect]=useState('scene')
   const [dialog,setDialog]=useState<Dialog>(null)
@@ -94,6 +95,7 @@ function App() {
   const stage=useRef<HTMLDivElement>(null)
   const video=useRef<HTMLVideoElement>(null)
   const sound=useRef<HTMLAudioElement>(null)
+  const narration=useRef<HTMLAudioElement>(null)
   const saveQueue=useRef(Promise.resolve())
   const latestSave=useRef(0)
 
@@ -101,6 +103,13 @@ function App() {
   const total=data.scenes.reduce((sum, item)=>sum+item.duration,0)
   const starts=data.scenes.map((_,i)=>data.scenes.slice(0,i).reduce((sum,item)=>sum+item.duration,0))
   const localTime=Math.max(0,position-(starts[index]||0))
+  const voiceKey=scene?.narration.trim()?JSON.stringify({
+    narration:scene.narration.trim(),voice:scene.voice,voice_speed:scene.voice_speed,duration:scene.duration,
+  }):''
+  const voiceWaiting=!!voiceKey && voiceClip?.key!==voiceKey
+  const voiceUrl=voiceClip?.key===voiceKey?voiceClip.url:undefined
+  const voiceError=voiceClip?.key===voiceKey?voiceClip.error:undefined
+  const running=playing&&!voiceWaiting
   const filteredAssets=assets.filter(item=>(!favorites||item.favorite)&&item.name.toLowerCase().includes(query.toLowerCase()))
 
   function alert(error:unknown) {setNotice(error instanceof Error?error.message:String(error))}
@@ -134,22 +143,45 @@ function App() {
   useEffect(()=>{
     if (!scene || scene.kind==='video') {setImageUrl(''); return}
     const controller=new AbortController()
-    let objectUrl=''
     fetch('/api/preview',{
       method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
       body:JSON.stringify({project:data,index,time:Math.floor(localTime*5)/5}),
     }).then(async res=>{
       if (!res.ok) throw new Error((await res.json()).error)
       const blob=await res.blob()
-      if (!controller.signal.aborted) {objectUrl=URL.createObjectURL(blob); setImageUrl(previous=>{
-        if(previous) URL.revokeObjectURL(previous)
-        return objectUrl
-      })}
+      if (!controller.signal.aborted) setImageUrl(URL.createObjectURL(blob))
     }).catch(error=>{if(error.name!=='AbortError') alert(error)})
     return ()=>controller.abort()
   },[data,index,Math.floor(localTime*5)])
+  useEffect(()=>()=>{if(imageUrl) URL.revokeObjectURL(imageUrl)},[imageUrl])
   useEffect(()=>{
-    if (!playing) return
+    if (!voiceKey) return
+    const controller=new AbortController()
+    let objectUrl=''
+    const timer=setTimeout(async ()=>{
+      try {
+        const response=await fetch('/api/voice/preview',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:voiceKey,signal:controller.signal,
+        })
+        if(!response.ok) throw new Error((await response.json()).error)
+        const blob=await response.blob()
+        if(!controller.signal.aborted) {
+          objectUrl=URL.createObjectURL(blob)
+          setVoiceClip({key:voiceKey,url:objectUrl})
+        }
+      } catch(error) {
+        if(!controller.signal.aborted)
+          setVoiceClip({key:voiceKey,error:error instanceof Error?error.message:String(error)})
+      }
+    },300)
+    return ()=>{
+      clearTimeout(timer);controller.abort()
+      if(objectUrl) URL.revokeObjectURL(objectUrl)
+      setVoiceClip(previous=>previous?.key===voiceKey?undefined:previous)
+    }
+  },[voiceKey])
+  useEffect(()=>{
+    if (!running) return
     let last=performance.now()
     const timer=setInterval(()=>{
       const now=performance.now()
@@ -158,7 +190,7 @@ function App() {
       last=now
     },40)
     return ()=>clearInterval(timer)
-  },[playing,total])
+  },[running,total])
   useEffect(()=>{
     if (!playing) return
     if (position>=total) {setPlaying(false);return}
@@ -169,22 +201,36 @@ function App() {
     const item=video.current
     if (!item || !scene) return
     const expected=scene.trim+localTime*scene.speed
-    if (Math.abs(item.currentTime-expected)>.35 || !playing) {
+    if (Math.abs(item.currentTime-expected)>.35 || !running) {
       if(Number.isFinite(item.duration)) item.currentTime=Math.min(expected,item.duration)
     }
     item.playbackRate=scene.speed
-    if(playing) item.play().catch(()=>{})
-    else item.pause()
-  },[scene,position,playing])
+    if(running && item.paused && !item.ended) item.play().catch(()=>{})
+    else if(!running) item.pause()
+  },[scene,position,running])
   useEffect(()=>{
     const item=sound.current
     if (!item) return
     item.volume=data.volume
     const sought=Number.isFinite(item.duration)&&item.duration>0 ? position%item.duration : 0
-    if(Math.abs(item.currentTime-sought)>.35 || !playing) item.currentTime=sought
-    if(playing) item.play().catch(()=>{})
+    if(Math.abs(item.currentTime-sought)>.35 || !running) item.currentTime=sought
+    if(running && item.paused) item.play().catch(()=>{})
+    else if(!running) item.pause()
+  },[position,running,data.volume,data.audio])
+  useEffect(()=>{
+    const item=narration.current
+    if(!item || !Number.isFinite(item.duration)) return
+    const sought=Math.min(localTime,item.duration)
+    if(Math.abs(item.currentTime-sought)>.25 || !running) item.currentTime=sought
+  },[localTime,running,voiceUrl])
+  useEffect(()=>{
+    const item=narration.current
+    if(!item) return
+    if(running) item.play().catch(error=>{
+      if(error.name!=='AbortError') alert('O navegador não conseguiu reproduzir a narração.')
+    })
     else item.pause()
-  },[position,playing,data.volume,data.audio])
+  },[running,voiceUrl])
 
   function persist(value:Project) {
     setData(value)
@@ -437,10 +483,17 @@ function App() {
         </div>}
         {dock==='voice'&&<div className="dock-content form">
           <label>Idioma da narração<select value={scene?.voice||'en'} onChange={e=>editScene({voice:e.target.value as Scene['voice']})}>
-            <option value="en">Inglês · Flite</option><option value="pt">Português · Piper</option></select></label>
+            <option value="en">Inglês · Flite</option><option value="pt">Português{diag?.piper_pt?' · Piper':diag?.tools['espeak-ng']?' · eSpeak NG':''}</option></select></label>
           <label>Narração da cena<textarea rows={5} maxLength={1000} value={scene?.narration||''} onChange={e=>editScene({narration:e.target.value})}/></label>
           <label>Velocidade da fala <span>{scene?.voice_speed||1}×</span><input type="range" min=".5" max="2" step=".1" value={scene?.voice_speed||1} onChange={e=>editScene({voice_speed:+e.target.value})}/></label>
-          <p className="muted">{scene?.voice==='pt' && !diag?.piper_pt?'Configure uma voz Piper portuguesa para exportar a narração.':'A fala é sintetizada na exportação.'}</p>
+          {scene?.caption && !scene.narration.trim() && <button className="secondary wide"
+            onClick={()=>editScene({narration:scene.caption})}>Usar legenda como narração</button>}
+          <button className="secondary wide" disabled={!voiceKey||voiceWaiting||!!voiceError}
+            onClick={()=>{select(index);setPlaying(true)}}><Play size={14}/> Ouvir narração</button>
+          {voiceWaiting&&<p className="muted" role="status">Preparando narração…</p>}
+          {voiceError&&<p className="muted" role="alert">{voiceError}</p>}
+          {scene?.voice==='pt' && diag && !diag.piper_pt && !diag.tools['espeak-ng'] && !voiceError &&
+            <p className="muted">Configure a voz Piper ou instale eSpeak NG para narrar em português.</p>}
           <label>Trilha do projeto<select value={data.audio} onChange={e=>change({...data,audio:e.target.value})}><option value="">Sem trilha</option>{assets.filter(asset=>asset.kind==='audio').map(asset=><option value={asset.id} key={asset.id}>{asset.name}</option>)}</select></label>
           <label>Volume da trilha <span>{Math.round(data.volume*100)}%</span><input type="range" min="0" max="1" step=".01" value={data.volume} onChange={e=>change({...data,volume:+e.target.value})}/></label>
         </div>}
@@ -452,7 +505,8 @@ function App() {
           <button className="icon" aria-label="Tela cheia" title="Tela cheia" onClick={()=>stage.current?.requestFullscreen().catch(alert)}><Maximize size={15}/></button></div></div>
         <div className="preview-space" ref={stage}>
           <div className={'viewport ratio-'+data.ratio.replace(':','-')} style={{aspectRatio:data.ratio.replace(':',' / ')}}>
-            {scene?.kind==='video'?<video key={scene.media} ref={video} src={'/media/'+scene.media} preload="metadata" onLoadedMetadata={e=>{e.currentTarget.currentTime=scene.trim}}/>:
+            {scene?.kind==='video'?<video key={scene.media} ref={video} src={'/media/'+scene.media} preload="metadata" muted={!!voiceUrl}
+              onError={()=>alert('O navegador não conseguiu reproduzir este vídeo.')} onLoadedMetadata={e=>{e.currentTarget.currentTime=scene.trim}}/>:
               imageUrl?<img src={imageUrl} alt={scene?.title||'Composição'}/>:<div className="stage-empty"><Film size={30}/></div>}
             {data.captions&&playing&&scene?.caption&&<span className="stage-caption">{scene.caption}</span>}
           </div>
@@ -466,7 +520,12 @@ function App() {
           </div>
           <span className="quality">{data.fps} FPS</span>
         </div>
-        {data.audio&&<audio ref={sound} src={'/media/'+data.audio}/>}
+        {data.audio&&<audio ref={sound} src={'/media/'+data.audio} loop
+          onError={()=>alert('O navegador não conseguiu reproduzir a trilha.')} />}
+        {voiceUrl&&<audio key={voiceUrl} ref={narration} src={voiceUrl} preload="auto"
+          aria-label="Narração da prévia" />}
+        {playing&&voiceWaiting&&dock!=='voice'&&<p className="muted" role="status">Preparando narração…</p>}
+        {playing&&voiceError&&dock!=='voice'&&<p className="muted" role="status">{voiceError}</p>}
       </section>
 
       <aside className="inspector">
@@ -537,7 +596,7 @@ function App() {
         </div>
       </section>
     </main>
-    <footer><span><span className="green-dot"/> Workspace local</span><span>Motor procedural <i/> FFmpeg {diag?.tools.ffmpeg?'disponível':'a verificar'}</span></footer>
+    <footer><span><span className="green-dot"/> Workspace local</span><span>Motor procedural <i/> FFmpeg {diag ? (diag.tools.ffmpeg ? 'disponível' : 'ausente') : 'a verificar'}</span></footer>
     <input ref={mediaInput} type="file" hidden multiple accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.mkv,.wav,.mp3,.ogg,.flac,.m4a" onChange={e=>upload(e.target.files)}/>
     <input ref={codeInput} type="file" hidden accept=".js,.ts,.py,.json,.sary" onChange={async e=>{
       const file=e.target.files?.[0];if(!file)return

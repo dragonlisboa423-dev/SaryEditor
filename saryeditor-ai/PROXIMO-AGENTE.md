@@ -19,3 +19,5 @@ O repositório do SaryEditor AI está em /workspace/saryeditor-ai. Leia AGENTS.m
 ## Biblioteca de recursos
 
 Valide um download pequeno de cada provedor quando os endpoints e redirecionamentos estiverem acessíveis. Depois reinicie o estúdio e reabra o recurso pela aba **No computador** com a rede desativada. Use um modelo Ollama local para confirmar a seleção por cena com o acervo real.
+
+Para regressões de áudio, rode `tests/browser_audio.py` em um servidor com workspace de teste. O teste do Piper Faber exige o ONNX e a configuração; o eSpeak NG cobre o fluxo de voz brasileira quando esses arquivos estão ausentes.

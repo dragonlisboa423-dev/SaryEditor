@@ -51,3 +51,9 @@
 
 - A solicitação usa um esquema JSON com título e lista de cenas obrigatórios. Uma resposta fora do formato gera uma segunda tentativa com instruções mais curtas.
 - Três testes do adaptador passaram. No Chromium, o prompt da aranha criou e salvou um projeto depois de uma primeira resposta sem cenas. As respostas do Ollama foram simuladas.
+
+## Narração na prévia
+
+- A aba Voz reproduz no navegador o WAV sintetizado pelo mesmo motor da exportação. Projetos novos gerados pelo Ollama pedem texto de narração e idioma por cena. Projetos existentes podem copiar a legenda para a narração.
+- O Chromium reproduziu e pausou a fala em inglês (Flite) e em português brasileiro (eSpeak NG) e baixou um MP4 com faixa AAC e sinal de áudio em cada idioma.
+- Na suíte Python, 18 testes passaram, incluindo importação, corte e exportação de vídeo. O teste específico do modelo Piper Faber foi pulado porque o proxy bloqueou o acesso ao modelo.

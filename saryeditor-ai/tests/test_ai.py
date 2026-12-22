@@ -28,6 +28,7 @@ class StoryboardTest(unittest.TestCase):
         self.assertIn("scenes", schema["required"])
         self.assertEqual(len(generated["scenes"]), 2)
         self.assertEqual(generated["scenes"][0]["kind"], "motion")
+        self.assertEqual(generated["scenes"][0]["narration"], "A aranha observa a presa.")
 
     def test_retries_when_ollama_omits_scenes(self):
         with patch.object(ai, "call", side_effect=[{"message": {"content": "{}"}}, self.response()]) as call:

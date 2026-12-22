@@ -291,12 +291,12 @@ def subtitles(data):
 
 
 def dependencies():
-    return {name: bool(shutil.which(name)) for name in ("ffmpeg", "ffprobe", "ollama", "piper", "blender", "manim", "whisper-cli")}
+    return {name: bool(shutil.which(name)) for name in ("ffmpeg", "ffprobe", "ollama", "piper", "espeak-ng", "blender", "manim", "whisper-cli")}
 
 
 def piper_model():
-    configured = os.environ.get("SARY_PIPER_PT")
-    if configured and importlib.util.find_spec("piper"):
+    configured = os.environ.get("SARY_PIPER_PT") or "~/.local/share/saryeditor/voices/pt_BR-faber-medium.onnx"
+    if importlib.util.find_spec("piper"):
         model = Path(configured).expanduser().resolve()
         if model.suffix == ".onnx" and model.is_file() and model.with_suffix(".onnx.json").is_file():
             return model

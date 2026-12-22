@@ -49,6 +49,7 @@ class Store:
         self.media.mkdir(exist_ok=True)
         self.output.mkdir(exist_ok=True)
         self.resources = Library(self.folder / "resources")
+        self.voice_slots = threading.BoundedSemaphore(2)
         self.lock = threading.RLock()
         self.tasks = queue.Queue()
         self.events = {}
@@ -442,6 +443,18 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/resources/select":
             return self.response(ai.select_resources(project(body["project"]), body["model"],
                                                      self.store.resources.entries()))
+        if route == "/api/voice/preview":
+            fields = ("narration", "voice", "voice_speed", "duration")
+            scene = project({"scenes": [{field: body[field] for field in fields}]})["scenes"][0]
+            if not scene["narration"]:
+                raise ValueError("Escreva a narração da cena antes de ouvir.")
+            if not shutil.which("ffmpeg"):
+                raise RuntimeError("Instale FFmpeg para ouvir a narração.")
+            with self.store.voice_slots, tempfile.TemporaryDirectory(prefix="voice-", dir=self.store.folder) as temp:
+                folder = Path(temp)
+                render = Render({"ratio": "16:9"}, 360, "wav", self.store.media,
+                                folder / "voice.wav", lambda *_: None, threading.Event())
+                return self.file(render.audio_scene(scene, folder, 0, scene["duration"]))
         if route == "/api/preview":
             data = project(body["project"])
             scene = data["scenes"][int(body["index"])]

@@ -28,7 +28,7 @@ O teste funcional usa Playwright para Python e Chromium. Com o servidor local at
 
 ## Voz em português
 
-Instale `requirements-voice.txt` no mesmo ambiente Python. Obtenha uma voz de português brasileiro e o arquivo de configuração adjacente. O ambiente de testes usou pt_BR-faber-medium. Salve `pt_BR-faber-medium.onnx` e `pt_BR-faber-medium.onnx.json` na mesma pasta e defina `SARY_PIPER_PT` com o caminho absoluto para o ONNX antes de iniciar. No estúdio, escolha **Português · Piper** em **Voz**. O runtime local usa CPU e desativa eventos de telemetria do ONNX Runtime.
+Instale `requirements-voice.txt` no mesmo ambiente Python. Obtenha uma voz de português brasileiro e o arquivo de configuração adjacente. O ambiente de testes usou pt_BR-faber-medium. Salve `pt_BR-faber-medium.onnx` e `pt_BR-faber-medium.onnx.json` na mesma pasta e defina `SARY_PIPER_PT` com o caminho absoluto para o ONNX antes de iniciar. No estúdio, escolha **Português · Piper** em **Voz**. Se os dois arquivos estiverem em `~/.local/share/saryeditor/voices/`, o editor os detecta automaticamente. Sem Piper configurado, o editor usa **eSpeak NG** em português brasileiro se o executável `espeak-ng` estiver no PATH. No Codespaces, instale o FFmpeg e a voz alternativa com `sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng`. O runtime local usa CPU e desativa eventos de telemetria do ONNX Runtime.
 
 Na geração dos demos, SaryQuest usa Piper em português e Sinal de Valor usa Flite em inglês. Para renderizar um único demo use `python -m scripts.render_demos --project saryquest`, trocando o identificador quando necessário. Os arquivos da voz e seus termos estão no [repositório de vozes do Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium).
 
@@ -41,3 +41,9 @@ O catálogo e os arquivos completos persistem em `resources/` dentro da pasta de
 Para gerar imagens com modelos, materiais e HDRIs, instale o Blender 4.x no PATH. A composição usa Cycles em CPU e habilita Open Image Denoise quando o build do Blender oferece suporte. O PNG entra na aba **Mídia** e pode ser adicionado à linha do tempo. A seleção por IA exige um modelo local no Ollama e pelo menos um recurso baixado.
 
 Para verificar as APIs em uma biblioteca temporária com downloads pequenos, execute `.venv/bin/python -m scripts.check_live_resources`. O teste exige um download de cada origem e reabre os arquivos com acesso aos provedores desabilitado antes de verificar o ZIP. Para incluir a seleção real com o Ollama, acrescente `--ollama-model` seguido do nome de um modelo já instalado.
+
+## Testar a narração
+
+Em **Voz**, escreva o texto e clique em **Ouvir narração**. Em projetos existentes, **Usar legenda como narração** copia a legenda da cena. A prévia e MP4, WebM e WAV usam o mesmo mecanismo de síntese.
+
+Com o servidor ativo e o Playwright instalado, execute `SARY_CHROMIUM=/usr/bin/chromium .venv/bin/python tests/browser_audio.py`. Para testar a voz portuguesa, acrescente `SARY_TEST_VOICE=pt` ao comando. Use um workspace de teste, pois o script cria um projeto e uma exportação.

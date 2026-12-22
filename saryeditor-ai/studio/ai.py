@@ -42,11 +42,13 @@ STORYBOARD_SCHEMA = {
             "type": "array", "minItems": 2, "maxItems": 8,
             "items": {
                 "type": "object", "additionalProperties": False,
-                "required": ["title", "caption", "duration", "kind"],
+                "required": ["title", "caption", "narration", "voice", "duration", "kind"],
                 "properties": {
                     "title": {"type": "string", "minLength": 1, "maxLength": 90},
                     "subtitle": {"type": "string", "maxLength": 180},
                     "caption": {"type": "string", "maxLength": 500},
+                    "narration": {"type": "string", "maxLength": 1000},
+                    "voice": {"type": "string", "enum": ["pt", "en"]},
                     "duration": {"type": "number", "minimum": 1, "maximum": 30},
                     "kind": {"type": "string", "enum": ["motion", "leaf", "graph"]},
                 },
@@ -68,12 +70,14 @@ def generate(body):
         {"role": "system", "content":
          'Planeje um storyboard para o editor procedural SaryEditor. Use o idioma do usuário. '
          'Responda com um único objeto JSON com title e scenes. Escreva de 2 a 8 cenas distintas, '
-         'cada uma com title, caption, duration em segundos e kind. Use motion para cartões '
+         'cada uma com title, caption, narration, voice, duration em segundos e kind. '
+         'Escreva uma frase curta para ser falada em narration e escolha voice pt para português ou en para inglês. '
+         'Use motion para cartões '
          'animados em geral, leaf para a ilustração botânica e graph para a parábola. '
          'Descreva as ações na legenda. O motor gera cartões e gráficos procedurais; '
          'pedidos de 3D devem ser adaptados para um storyboard ilustrativo. '
          'Exemplo de cena: {"title":"O ambiente","caption":"A câmera apresenta o local.",'
-         '"duration":4,"kind":"motion"}.'},
+         '"narration":"A câmera apresenta o local.","voice":"pt","duration":4,"kind":"motion"}.'},
         {"role": "user", "content": prompt},
     ]
     deadline = time.monotonic() + 170
@@ -92,6 +96,9 @@ def generate(body):
                 raise ValueError("Inclua de 2 a 8 cenas.")
             if any(scene["kind"] not in ("motion", "leaf", "graph") for scene in clean["scenes"]):
                 raise ValueError("Use motion, leaf ou graph nas cenas.")
+            for scene in clean["scenes"]:
+                if not scene["narration"]:
+                    scene["narration"] = scene["caption"]
             return clean
         except (KeyError, TypeError, ValueError):
             if attempt == 0:

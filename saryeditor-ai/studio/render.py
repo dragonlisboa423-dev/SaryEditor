@@ -109,13 +109,18 @@ class Render:
             voice_speed = scene.get("voice_speed", 1)
             if scene.get("voice", "en") == "pt":
                 model = piper_model()
-                if model is None:
-                    raise RuntimeError("Instale Piper e configure SARY_PIPER_PT com a voz ONNX portuguesa.")
-                waveform = folder / f"piper-{index}.wav"
-                self.command(["-m", model, "-i", text, "-f", waveform, "--length-scale", 1/voice_speed],
-                             executable=[sys.executable, "-m", "studio.piper_worker"])
+                waveform = folder / f"voice-{index}.wav"
+                if model is not None:
+                    self.command(["-m", model, "-i", text, "-f", waveform, "--length-scale", 1/voice_speed],
+                                 executable=[sys.executable, "-m", "studio.piper_worker"])
+                    effects = "apad"
+                elif espeak := shutil.which("espeak-ng"):
+                    self.command(["-v", "pt-br", "-f", text, "-w", waveform], executable=[espeak])
+                    effects = f"atempo={voice_speed},apad"
+                else:
+                    raise RuntimeError("Voz portuguesa indisponível. Configure o modelo Piper "
+                                       "com SARY_PIPER_PT ou instale espeak-ng.")
                 inputs = ["-i", waveform.resolve()]
-                effects = "apad"
             else:
                 inputs = ["-f", "lavfi", "-i", f"flite=textfile={text.name}:voice=slt"]
                 effects = f"atempo={voice_speed},apad"
