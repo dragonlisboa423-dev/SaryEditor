@@ -8,7 +8,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get("SARY_CHROMIUM", "/usr/bin/chromium"),
                                           args=["--no-sandbox"])
     page = browser.new_page(viewport={"width": 1440, "height": 900})
-    page.goto(os.environ.get("SARY_TEST_URL", "http://127.0.0.1:3000/"))
+    page.goto(os.environ.get("SARY_TEST_URL", "http://127.0.0.1:3000").rstrip("/") + "/#edicao")
     expect(page.get_by_role("img", name="Fotossíntese")).to_be_visible()
     if os.environ.get("SARY_SCREENSHOT"):
         page.screenshot(path=os.environ["SARY_SCREENSHOT"])

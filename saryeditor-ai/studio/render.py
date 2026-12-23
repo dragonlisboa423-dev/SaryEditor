@@ -33,7 +33,7 @@ class Render:
         if self.cancelled.is_set():
             raise Cancelled()
 
-    def command(self, args, frames=None, executable=None, cwd=None):
+    def command(self, args, frames=None, executable=None, cwd=None, progress=None):
         self.check()
         with tempfile.TemporaryFile(dir=self.output.parent) as log:
             program = executable or ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
@@ -57,7 +57,9 @@ class Render:
                         except BrokenPipeError:
                             pass
                 while self.process.poll() is None:
-                    if self.cancelled.wait(.05):
+                    if progress:
+                        progress()
+                    if self.cancelled.wait(.2 if progress else .05):
                         self.process.kill()
                         break
                 self.check()

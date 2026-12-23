@@ -256,3 +256,59 @@ footer span {display:flex;align-items:center;gap:6px}
 .resource-choice small,.resource-file {display:block}
 .resource-error {color:#ffb2bb;overflow-wrap:anywhere}
 .resource-download {text-decoration:none}
+
+.studio-nav {display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9px;background:#14131b}
+.studio-nav button {display:flex;align-items:center;gap:7px;color:var(--muted);padding:6px 11px;border-radius:6px;font-weight:640;white-space:nowrap}
+.studio-nav button:hover,.studio-nav [aria-current=page] {color:#f0e8ff;background:#302544}
+.generation {overflow:auto;min-height:0;background:radial-gradient(ellipse at 24% 0,#261b3a 0,transparent 47%),#111016}
+.generation-wrap {width:min(1250px,100%);margin:0 auto;padding:39px clamp(18px,4vw,50px) 48px}
+.generation-title {display:flex;gap:15px;align-items:flex-start;margin-bottom:25px}
+.generation-title>svg {margin-top:8px;color:#bd9bff}
+.generation-title h1 {margin:0;color:#f5efff;font-size:clamp(30px,3.5vw,48px);letter-spacing:-.048em;line-height:1.1}
+.generation-title p {margin-top:7px;color:#ada2be;font-size:14px}
+.generation-grid {display:grid;grid-template-columns:minmax(275px, .85fr) minmax(365px, 1.35fr);gap:18px;align-items:start}
+.generation-panel,.generation-result {border:1px solid #3a304a;border-radius:13px;background:#1b1824;min-width:0}
+.generation-panel {padding:18px;gap:12px}
+.generation-panel .generation-label {font-size:13px;color:#e6d9fb}
+.generation-panel textarea {width:100%;font-size:14px;line-height:1.5;min-height:145px}
+.generation-examples {display:flex;flex-wrap:wrap;gap:6px}
+.generation-examples button {border:1px solid #4b3b66;border-radius:5px;padding:3px 8px;color:#cbb8ed;background:#251d34}
+.generation-examples button:hover {background:#3b2b54}
+.generation-fields {display:grid;grid-template-columns:minmax(62px,.42fr) minmax(108px,1fr);gap:10px}
+.generation-detect {align-self:flex-start;color:#cbb8ed}
+.generation-panel .generation-submit {font-size:14px;min-height:43px}
+.generation-result {overflow:hidden}
+.generation-result-title,.generation-status,.generation-actions {padding:12px 15px}
+.generation-result-title,.generation-result-title>div,.generation-status,.generation-actions {display:flex;align-items:center;gap:9px}
+.generation-result-title {justify-content:space-between}
+.generation-result-title h2,.generation-history h2 {font-size:15px}
+.generation-result-title>div>svg {color:#bfa4f3}
+.generation-result-title>span {color:var(--muted);font-size:11px;text-align:right}
+.generation-result video {display:block;width:100%;aspect-ratio:16/9;background:#0d0b12}
+.generation-status {flex-wrap:wrap;color:#baadc9;overflow-wrap:anywhere}
+.generation-status progress {width:100%;height:5px;accent-color:var(--accent)}
+.generation-actions {padding-top:0;flex-wrap:wrap}
+.generation-history {margin-top:26px}
+.generation-history>div {display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px;margin-top:9px}
+.generation-job {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border-radius:7px;border:1px solid var(--line);text-align:left;background:#1b1824}
+.generation-job strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.generation-job svg,.generation-job small {color:#b5a6ca}
+.generation-job[aria-pressed=true],.generation-job:hover {border-color:#8564b6;background:#302440}
+@media (max-width:800px) {
+  .generation-grid {grid-template-columns:minmax(0,1fr)}
+  .generation-wrap {padding-top:23px}
+}
+@media (max-width:600px) {
+  .top:has(.studio-nav) {gap:8px;padding:0 9px}
+  .studio-nav button {padding:5px 7px}
+  .studio-nav button svg,.top:has(.studio-nav) .saved {display:none}
+  .top:has(.studio-nav) .project-switch {min-width:0}
+  .top:has(.studio-nav) .project-switch select {min-width:0;max-width:84px}
+}
+.resource-grid {display:grid;gap:9px}
+.resource-page .resource-grid {grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
+.resource-page>form {max-width:460px}
+.resource-page>label {max-width:460px}
+.resource-page>.resource-download {align-self:flex-start}
+.resource-page .resource-card {min-width:0;overflow-wrap:anywhere}
+.resource-page .asset {margin-bottom:0}

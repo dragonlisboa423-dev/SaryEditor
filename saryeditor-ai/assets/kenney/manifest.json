@@ -1,0 +1,262 @@
+[
+  {
+    "identifier": "kenney-building-small-a",
+    "title": "Edifício residencial A",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "prédio",
+      "urban",
+      "city",
+      "building"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "building-small-a.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-a.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-building-small-c",
+    "title": "Edifício residencial C",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "prédio",
+      "urban",
+      "city",
+      "building"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "building-small-c.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/building-small-c.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-building-garage",
+    "title": "Garagem urbana",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "garagem",
+      "urban",
+      "city",
+      "garage"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "building-garage.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/building-garage.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-grass-trees",
+    "title": "Parque com árvores",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "floresta",
+      "árvores",
+      "parque",
+      "city",
+      "garden"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "grass-trees.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/grass-trees.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-pavement-fountain",
+    "title": "Praça com fonte",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "praça",
+      "fonte",
+      "city",
+      "fountain"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "pavement-fountain.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/pavement-fountain.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-road-straight-lightposts",
+    "title": "Rua com postes",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "rua",
+      "avenida",
+      "postes",
+      "city",
+      "road",
+      "street"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "road-straight-lightposts.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/road-straight-lightposts.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-road-intersection",
+    "title": "Cruzamento urbano",
+    "kind": "model",
+    "tags": [
+      "cidade",
+      "rua",
+      "cruzamento",
+      "city",
+      "road",
+      "intersection"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/tree/4535092b740b378b700efd9df9e27a631815b84a",
+    "files": [
+      {
+        "path": "road-intersection.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/road-intersection.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/models/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-column",
+    "title": "Coluna de pedra",
+    "kind": "model",
+    "tags": [
+      "arena",
+      "ruínas",
+      "arquitetura",
+      "ruinas",
+      "column",
+      "ruins"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-Basic-Scene/tree/a6927e66ff8dd8e173660ce4825abe773c65f683",
+    "files": [
+      {
+        "path": "column.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/column.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-stairs",
+    "title": "Escadaria de pedra",
+    "kind": "model",
+    "tags": [
+      "arena",
+      "ruínas",
+      "arquitetura",
+      "escadas",
+      "stone",
+      "stairs"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-Basic-Scene/tree/a6927e66ff8dd8e173660ce4825abe773c65f683",
+    "files": [
+      {
+        "path": "stairs.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/stairs.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-wall-gate",
+    "title": "Portal de pedra",
+    "kind": "model",
+    "tags": [
+      "arena",
+      "ruínas",
+      "arquitetura",
+      "portão",
+      "gate",
+      "ruins"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-Basic-Scene/tree/a6927e66ff8dd8e173660ce4825abe773c65f683",
+    "files": [
+      {
+        "path": "wall-gate.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/wall-gate.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/Textures/colormap.png"
+      }
+    ]
+  },
+  {
+    "identifier": "kenney-statue",
+    "title": "Estátua de pedra",
+    "kind": "model",
+    "tags": [
+      "arena",
+      "ruínas",
+      "arquitetura",
+      "estatua",
+      "statue"
+    ],
+    "source": "https://github.com/KenneyNL/Starter-Kit-Basic-Scene/tree/a6927e66ff8dd8e173660ce4825abe773c65f683",
+    "files": [
+      {
+        "path": "statue.glb",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/statue.glb"
+      },
+      {
+        "path": "Textures/colormap.png",
+        "source": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Basic-Scene/a6927e66ff8dd8e173660ce4825abe773c65f683/sample/Mini%20Arena/Models/GLB%20format/Textures/colormap.png"
+      }
+    ]
+  }
+]

@@ -17,6 +17,8 @@ PROVIDERS = {
     "polyhaven": ("Poly Haven", "https://polyhaven.com/license"),
     "ambientcg": ("ambientCG", "https://docs.ambientcg.com/license/"),
     "quaternius": ("Quaternius", "https://creativecommons.org/publicdomain/zero/1.0/"),
+    "saryeditor": ("SaryEditor", ""),
+    "kenney": ("Kenney", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 KINDS = ("model", "texture", "hdri")
 POLY_TYPES = {"model": "models", "texture": "textures", "hdri": "hdris"}

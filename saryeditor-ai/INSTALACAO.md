@@ -50,4 +50,6 @@ Com o servidor ativo e o Playwright instalado, execute `SARY_CHROMIUM=/usr/bin/c
 
 ## Gerar vídeo 3D local
 
-Instale o Blender no PATH, além de FFmpeg e FFprobe. No Codespaces, use `sudo apt-get update && sudo apt-get install -y blender ffmpeg espeak-ng`. Abra **Prompt**, escreva “uma aranha subindo em uma árvore com um passarinho olhando” e clique em **Gerar vídeo 3D**. Quando o Blender terminar, escolha **Abrir vídeo na linha do tempo** ou **Baixar MP4**. Este motor procedural aceita de 4 a 8 segundos. O Ollama é usado para roteiro e seleção de recursos, e o clipe 3D funciona com Blender local. A narração automática precisa de Piper ou eSpeak NG.
+Instale o Blender, FFmpeg e FFprobe no PATH. No Codespaces, use `sudo apt-get update && sudo apt-get install -y blender ffmpeg espeak-ng`. Inicie o SaryEditor e abra **Geração**. Descreva a cena, escolha de 4 a 8 segundos e clique em **Gerar vídeo**. O resultado fica disponível para assistir, baixar ou abrir em **Edição**.
+
+Para criar objetos que o acervo ainda não tem, inicie o Ollama no mesmo ambiente com um modelo baixado. A opção **Agente local → Automático** usa um modelo local quando encontra um. Use **Buscar modelos no Ollama** para escolher um modelo específico. Sem Ollama, os cenários predefinidos e os modelos do acervo continuam disponíveis. A fala precisa de Piper ou eSpeak NG em português, ou Flite em inglês.

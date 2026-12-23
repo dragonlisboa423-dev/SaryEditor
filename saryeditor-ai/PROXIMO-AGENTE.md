@@ -23,3 +23,5 @@ Valide um download pequeno de cada provedor quando os endpoints e redirecionamen
 Para regressões de áudio, rode `tests/browser_audio.py` em um servidor com workspace de teste. O teste do Piper Faber exige o ONNX e a configuração; o eSpeak NG cobre o fluxo de voz brasileira quando esses arquivos estão ausentes.
 
 Antes de estender a geração 3D para outros prompts, adicione novos planos declarativos e valide o MP4 gerado em cada situação. O exemplo da aranha já passa pelo Blender, fila, importação e reprodução no Chromium.
+
+A geração genérica usa `studio/scene_agent.py` para validar um plano e `studio/blender_scene_agent.py` para renderizá-lo. Valide novos ambientes com um MP4 real e verifique se os GLBs novos aparecem e são reutilizáveis no acervo.

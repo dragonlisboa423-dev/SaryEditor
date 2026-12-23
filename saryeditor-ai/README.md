@@ -37,8 +37,12 @@ Abra **Recursos → Buscar online**, selecione Poly Haven ou ambientCG e filtre 
 
 Use **Importar para a cena** para associar o recurso à cena ativa. O Inspetor pode renderizar esses recursos como uma imagem no Blender e enviá-la à biblioteca de mídia do editor. Em **Prompt**, o Ollama pode selecionar recursos já baixados para uma cena ou durante a criação do roteiro.
 
-## Geração procedural de vídeo 3D
+## Geração de vídeo
 
-Em **Prompt**, use **Gerar vídeo 3D** para renderizar a cena de uma aranha subindo em uma árvore, com passarinho opcional. O editor cria o MP4 com o Blender e deixa o vídeo pronto para abrir na linha do tempo. **Gerar roteiro** continua disponível para planejar outros vídeos com Ollama. [Ver o MP4 de exemplo](demos/aranha-na-arvore/video.mp4)
+O SaryEditor abre em **Geração**. Descreva a cena, escolha a duração e clique em **Gerar vídeo**. A tela mostra o progresso do Blender, permite assistir e baixar o MP4 e tem a ação **Abrir na edição** para trabalhar na linha do tempo.
 
-A biblioteca inclui 176 modelos Quaternius CC0 de cinco pacotes de natureza e animais. Eles aparecem em **Recursos → No computador** e podem ser usados offline. [Manifesto e fontes](assets/quaternius/README.md)
+O agente usa um modelo local do Ollama para escolher modelos compatíveis com o pedido e montar novos objetos com geometria declarativa quando o acervo não tiver um molde. Os objetos criados ficam disponíveis no **Acervo** em GLB. A composição usa cenários de floresta, recife, deserto, montanhas, cidade, espaço e estúdio. Cenários e modelos conhecidos também funcionam sem um agente conectado.
+
+O catálogo offline inclui 176 modelos Quaternius e 11 peças Kenney. [Quaternius](assets/quaternius/README.md) · [Kenney](assets/kenney/README.md)
+
+[Animação original da floresta](demos/aranha-na-arvore/video.mp4) · [Demonstração do acervo e de um molde criado](demos/recife-agente/README.md)

@@ -31,3 +31,7 @@ Cada item registra a página de origem e o identificador de licença `CC0-1.0`. 
 ## Acervo Quaternius
 
 Os arquivos distribuídos em `assets/quaternius/` são modelos CC0 do Quaternius. As origens e os espelhos usados estão fixados no manifesto. Os objetos da demonstração “A aranha e o passarinho” foram criados proceduralmente no próprio SaryEditor. [Inventário dos modelos](assets/quaternius/README.md)
+
+## Peças de cenário e objetos procedurais
+
+As peças Kenney distribuídas em `assets/kenney/` são CC0. Os GLBs criados na geração têm origem SaryEditor e são identificados como gerados no workspace. [Inventário das peças de cenário](assets/kenney/README.md)

@@ -18,7 +18,7 @@ with sync_playwright() as playwright:
     response = page.request.post(target + "/api/projects/new", data={"data": project})
     assert response.ok, response.text()
     project_id = response.json()["id"]
-    page.goto(target)
+    page.goto(target + "/#edicao")
     page.get_by_label("Projeto aberto").select_option(project_id)
     expect(page.get_by_role("img", name="A narração")).to_be_visible()
     page.get_by_role("button", name="Voz", exact=True).click()

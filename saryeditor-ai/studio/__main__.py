@@ -135,13 +135,18 @@ class Store:
 
     def generate_video(self, job, event):
         key = job["id"]
-        plan = json.loads(job["source"])
+        self.status(key, "renderizando", 2, "Consultando o acervo e planejando a cena")
+        plan = video3d.resolve(json.loads(job["source"]), self.resources)
+        if event.is_set():
+            raise Cancelled()
+        with self.connect() as db:
+            db.execute("UPDATE jobs SET title=? WHERE id=?", (plan["title"], key))
         with tempfile.TemporaryDirectory(dir=self.output, prefix="video3d-") as staging:
             directory = Path(staging)
             output = directory / "animation.mp4"
             renderer = Render({"ratio": "16:9"}, 360, "mp4", self.media, output,
                               lambda p, m: self.status(key, "renderizando", p, m), event)
-            video3d.render(renderer, plan, directory)
+            video3d.render(renderer, plan, directory, self.resources)
             renderer.check()
             with output.open("rb") as clip:
                 asset = self.import_asset(plan["title"] + ".mp4", (output.stat().st_size, clip))
@@ -348,6 +353,15 @@ class Handler(BaseHTTPRequestHandler):
             with self.store.connect() as db:
                 rows = db.execute("SELECT id,at FROM revisions WHERE project=? ORDER BY id DESC", (parts[2],)).fetchall()
             return self.response([dict(row) for row in rows])
+        if route == "/api/generate/poster":
+            return self.file(ROOT / "demos" / "aranha-na-arvore" / "poster.jpg")
+        if route == "/api/generate/demo":
+            return self.file(ROOT / "demos" / "aranha-na-arvore" / "video.mp4")
+        if parts[:2] == ["api", "generated-video"] and len(parts) == 3 and JOB_ID.fullmatch(parts[2]):
+            job = self.store.job(parts[2])
+            if job["status"] != "concluído" or job["format"] != "video3d":
+                raise FileNotFoundError("O vídeo ainda não está disponível.")
+            return self.file(self.store.media / job["filename"])
         if route == "/api/jobs":
             with self.store.connect() as db:
                 jobs = db.execute("SELECT id,title,format,height,status,progress,message,created FROM jobs ORDER BY rowid DESC").fetchall()
@@ -458,9 +472,9 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/code":
             return self.response(parse_source(body["source"], body["language"]))
         if route == "/api/generate/video":
-            plan = video3d.plan(body.get("prompt", ""))
+            request = video3d.request(body)
             video3d.prerequisites()
-            return self.response({"id": self.store.enqueue(plan, "video3d", 360)}, 202)
+            return self.response({"id": self.store.enqueue(request, "video3d", 360)}, 202)
         if route == "/api/generate":
             data = ai.generate(body)
             if body.get("select_resources") is True:
@@ -539,7 +553,8 @@ def main():
         if args.host != "127.0.0.1":
             parser.error("A janela desktop requer loopback.")
     store = Store(args.data)
-    store.resources.seed_quaternius(ROOT / "assets" / "quaternius")
+    for provider in ("quaternius", "kenney"):
+        store.resources.seed_bundled(ROOT / "assets" / provider, provider)
     server = Server((args.host, 0 if args.desktop else args.port), store, args.preview_host)
     try:
         if args.desktop:

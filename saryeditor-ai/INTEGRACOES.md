@@ -30,8 +30,10 @@ A variante é identificada por origem, identificador e formato/resolução. A me
 
 Cada cena pode referenciar um modelo, um material e um HDRI. O Ollama recebe uma lista limitada de recursos locais por cena e a aplicação valida os IDs e categorias retornados antes de salvar. O Blender recebe apenas os caminhos preparados pelo SaryEditor, é iniciado com a execução automática desabilitada e usa um diretório temporário para preparar arquivos. O importador de composição verifica os caminhos e limites dos ZIPs antes de extrair formatos de mídia reconhecidos. A composição atual produz um PNG para o fluxo de edição existente. As referências 3D continuam no projeto para futuras composições.
 
-## Motor procedural de vídeo 3D
+## Geração e reaproveitamento de modelos
 
-O endpoint `POST /api/generate/video` aceita uma descrição e monta um plano declarativo limitado à cena da aranha na árvore, com ou sem passarinho. A fila do workspace aciona um script Blender do próprio aplicativo com execução automática de scripts desabilitada. O FFmpeg codifica o MP4, e o editor registra o clipe como mídia de um projeto novo. Os projetos antigos continuam acessíveis pelo mesmo workspace.
+O endpoint `POST /api/generate/video` enfileira a descrição do vídeo. O planejamento consulta uma lista curta do acervo local, com base nos nomes e nas etiquetas. O Ollama recebe um esquema limitado a cenas, objetos, formas, materiais, posições e movimentos. O servidor valida os limites e converte as referências do plano em caminhos locais. O Blender executa um script do próprio SaryEditor com a execução automática desabilitada. O FFmpeg codifica os quadros e registra o MP4 em um projeto para edição.
 
-O catálogo Quaternius distribuído com o aplicativo é instalado localmente ao iniciar. Arquivos compartilhados são registrados por conteúdo e reaproveitados. O inventário inclui a página de origem pública e a cópia exata usada.
+Objetos novos compostos de formas são exportados em GLB e cadastrados com origem SaryEditor no workspace. A criação atual representa até quatro objetos por cena, com até 12 formas por objeto procedural. O motor anima movimentos e câmera predefinidos. A renderização tem 640 × 360, 12 fps e duração de 4 a 8 segundos.
+
+A biblioteca Quaternius e Kenney é instalada localmente ao iniciar. Arquivos compartilhados são registrados por conteúdo e reaproveitados. A cidade pode incluir peças Kenney preparadas diretamente do acervo. Os manifestos de cada pacote incluem a origem e o endereço fixado da cópia usada.

@@ -5,7 +5,7 @@ import {api} from './api'
 export type ResourceKind = 'model' | 'texture' | 'hdri'
 export type SceneResources = Partial<Record<ResourceKind, string>>
 type Provider = 'polyhaven' | 'ambientcg'
-type Origin = Provider | 'quaternius'
+type Origin = Provider | 'quaternius' | 'saryeditor' | 'kenney'
 type Asset = {
   provider: Origin; identifier: string; kind: ResourceKind; title: string
   tags: string[]; source: string; license: string; license_url: string; thumbnail: string
@@ -16,7 +16,7 @@ type LocalAsset = Asset & {id: string; variant: Variant; files: {path: string; s
 type Choice = {provider: Provider; identifier: string; variant: string; title: string; label: string}
 type Batch = {done: boolean; total: number; results: {identifier: string; id?: string; error?: string}[]}
 
-const providers = {polyhaven: 'Poly Haven', ambientcg: 'ambientCG', quaternius: 'Quaternius'}
+const providers = {polyhaven: 'Poly Haven', ambientcg: 'ambientCG', quaternius: 'Quaternius', saryeditor: 'SaryEditor', kenney: 'Kenney'}
 export const resourceKinds = {model: 'Modelo 3D', texture: 'Textura PBR', hdri: 'Iluminação HDRI'}
 const batchLimit = 12
 const sizeLabel = (size: number) => size > 0 ? ` · ${(size / 1048576).toFixed(1)} MiB` : ''
@@ -35,15 +35,15 @@ function AssetCard({asset, children}: {asset: Asset; children: React.ReactNode})
     <AssetPreview asset={asset}/>
     <strong>{asset.title}</strong>
     <div className="resource-links">
-      <a href={asset.source} target="_blank" rel="noreferrer">{providers[asset.provider]}</a>
-      <a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a>
+      {asset.source?<a href={asset.source} target="_blank" rel="noreferrer">{providers[asset.provider]}</a>:<span>{providers[asset.provider]}</span>}
+      {asset.license_url?<a href={asset.license_url} target="_blank" rel="noreferrer">{asset.license}</a>:<span>{asset.license}</span>}
     </div>
     {children}
   </article>
 }
 
-export function ResourceLibrary({active, attached, onImport}: {
-  active: boolean; attached?: SceneResources; onImport: (kind: ResourceKind, id: string) => void
+export function ResourceLibrary({active, attached, onImport, pageLayout=false}: {
+  active: boolean; attached?: SceneResources; onImport?: (kind: ResourceKind, id: string) => void; pageLayout?: boolean
 }) {
   const [view, setView] = useState<'local' | 'search'>('local')
   const [local, setLocal] = useState<LocalAsset[]>([])
@@ -143,7 +143,7 @@ export function ResourceLibrary({active, attached, onImport}: {
 
   const visible = local.filter(item =>
     [item.title, item.provider, resourceKinds[item.kind], ...item.tags].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
-  return <div className="dock-content form" hidden={!active}>
+  return <div className={pageLayout?"form resource-page":"dock-content form"} hidden={!active}>
     <div className="tabs resource-tabs">
       <button className={view === 'local' ? 'active' : ''} onClick={() => setView('local')}>No computador</button>
       <button className={view === 'search' ? 'active' : ''} onClick={() => setView('search')}>Buscar online</button>
@@ -170,18 +170,18 @@ export function ResourceLibrary({active, attached, onImport}: {
         <Archive size={15}/> Exportar biblioteca ZIP
       </a>}
       {!visible.length && <p className="muted">{local.length ? 'Nenhum recurso encontrado.' : 'Os downloads ficam disponíveis aqui para uso offline.'}</p>}
-      {visible.map(asset => <AssetCard key={asset.id} asset={asset}>
+      <div className="resource-grid">{visible.map(asset => <AssetCard key={asset.id} asset={asset}>
         <small>{resourceKinds[asset.kind]} · {variantLabel(asset.variant)}</small>
-        <button className="secondary wide" onClick={() => onImport(asset.kind, asset.id)}
+        {onImport&&<button className="secondary wide" onClick={() => onImport(asset.kind, asset.id)}
           disabled={!attached || attached[asset.kind] === asset.id}>
           <Plus size={14}/>{attached?.[asset.kind] === asset.id ? 'Na cena' : 'Importar para a cena'}
-        </button>
+        </button>}
         <details><summary>Arquivos locais ({asset.files.length})</summary>
           {asset.files.map((file, index) => <a className="resource-file" key={file.path} download
             href={`/api/resources/file/${asset.id}/${index}`}>{file.path}</a>)}
         </details>
         <a href={'/api/resources/export/' + asset.id} download>Baixar pacote ZIP</a>
-      </AssetCard>)}
+      </AssetCard>)}</div>
     </> : <>
       <form className="form" onSubmit={event => {event.preventDefault(); void search()}}>
         <label>Origem<select value={provider} onChange={event => setProvider(event.target.value as Provider)}>
@@ -195,7 +195,7 @@ export function ResourceLibrary({active, attached, onImport}: {
       </form>
       {working && <p className="muted" role="status">Consultando o provedor…</p>}
       {page && !found.length && <p className="muted">Nenhum recurso encontrado.</p>}
-      {found.map((asset, index) => {
+      <div className="resource-grid">{found.map((asset, index) => {
         const key = asset.provider + ':' + asset.identifier
         const chosen = variants.find(item => item.key === variant)
         const queued = choices.some(choice => choice.provider === asset.provider &&
@@ -212,8 +212,8 @@ export function ResourceLibrary({active, attached, onImport}: {
                 {variantLabel(item)}{item.cached ? ' · offline' : ''}
               </option>)}
             </select></label>}
-            {chosen?.cached ? <button className="secondary wide" disabled={!attached}
-              onClick={() => onImport(asset.kind, chosen.cached!)}>Importar para a cena</button>
+            {chosen?.cached ? (onImport?<button className="secondary wide" disabled={!attached}
+              onClick={() => onImport(asset.kind, chosen.cached!)}>Importar para a cena</button>:<small>Disponível offline</small>)
             : chosen && <button className="secondary wide" disabled={choices.length >= batchLimit || queued}
                 onClick={() => setChoices([...choices, {provider: asset.provider, identifier: asset.identifier,
                   variant: chosen.key, title: asset.title, label: variantLabel(chosen)}])}>
@@ -221,7 +221,7 @@ export function ResourceLibrary({active, attached, onImport}: {
               </button>}
           </>}
         </AssetCard>
-      })}
+      })}</div>
       {page?.more && <button className="secondary wide" disabled={working} onClick={() => search(true)}>Mais resultados</button>}
     </>}
   </div>

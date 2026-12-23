@@ -63,3 +63,10 @@
 - O prompt da aranha na árvore com passarinho gerou um clipe no Blender. No Chromium, o projeto abriu com o vídeo na linha do tempo e reproduziu. O arquivo baixado tem 640 × 360, 60 quadros diferentes, 5 segundos e áudio AAC.
 - Os 176 modelos locais Quaternius vêm de Ultimate Nature, Ultimate Stylized Nature, Ultimate Animated Animals, Animated Dinosaurs e Animated Fish. Os arquivos têm origem e licença no catálogo offline.
 - As APIs Poly Haven e ambientCG e os links diretos de download Quaternius continuaram com HTTP 403 no proxy do ambiente. A seleção de modelos Quaternius foi obtida por cópias documentadas dos pacotes CC0.
+
+## Geração como tela inicial
+
+- A tela Geração aceita o prompt, acompanha a fila e reproduz o MP4 pronto. O acervo e a linha do tempo abriram em abas separadas.
+- No Chromium, a geração de recife passou do prompt ao MP4 com 48 quadros distintos. O plano recebido de um Ollama simulado reutilizou o peixe-palhaço do acervo e construiu um submarino, que apareceu como GLB no acervo.
+- Um cenário urbano sem Ollama renderizou com três GLBs e texturas locais. O acervo ganhou 11 peças Kenney CC0 verificadas.
+- O build passou. A suíte rodou 27 testes, com 26 aprovados e o teste do Piper Faber pulado. Os testes Chromium de edição, legendas e narração também passaram.

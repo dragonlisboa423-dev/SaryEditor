@@ -6,6 +6,8 @@ import {
   Play, Plus, Redo2, Scissors, Settings2, SkipBack, SkipForward, Sparkles, Star, Trash2, Undo2, Upload, X
 } from 'lucide-react'
 import './style.css'
+import {GenerationStudio} from './GenerationStudio'
+import type {Job, VideoRequest} from './GenerationStudio'
 import {api} from './api'
 import {ResourceLibrary, resourceKinds} from './ResourceLibrary'
 import type {ResourceKind, SceneResources} from './ResourceLibrary'
@@ -15,7 +17,6 @@ type Scene = {title:string; subtitle:string; eyebrow:string; caption:string; nar
 type Project = {title:string; ratio:string; fps:number; audio:string; volume:number; captions:boolean; scenes:Scene[]}
 type Summary = {id:string; title:string}
 type Asset = {id:string; name:string; kind:'image'|'video'|'audio'; duration:number; license:string; favorite:number}
-type Job = {id:string; title:string; format:string; status:string; progress:number; message:string}
 type Diagnostics = {tools:Record<string,boolean>; os:string; cpu:number; piper_pt:boolean; disk:number}
 type Revision = {id:number; at:string}
 type Dock = 'resources' | 'media' | 'templates' | 'prompt' | 'code' | 'voice'
@@ -49,7 +50,12 @@ function download(name:string, contents:string) {
   setTimeout(()=>URL.revokeObjectURL(href),1000)
 }
 
+type Section = 'generation' | 'library' | 'edit'
+const sectionFromLocation=():Section=>window.location.hash==='#edicao'?'edit':
+  window.location.hash==='#acervo'?'library':'generation'
+
 function App() {
+  const [section,setSection]=useState<Section>(sectionFromLocation)
   const [data,setData]=useState(initial)
   const [id,setId]=useState('')
   const [projects,setProjects]=useState<Summary[]>([])
@@ -102,7 +108,7 @@ function App() {
 
   const scene=data.scenes[index]
   const generatedVideo=jobs.find(job=>job.id===videoJob) ?? jobs.find(job=>job.format==='video3d')
-  const generatingVideo=generatedVideo?.status==='na fila'||generatedVideo?.status==='renderizando'
+  const videoJobs=jobs.filter(job=>job.format==='video3d')
   const total=data.scenes.reduce((sum, item)=>sum+item.duration,0)
   const starts=data.scenes.map((_,i)=>data.scenes.slice(0,i).reduce((sum,item)=>sum+item.duration,0))
   const localTime=Math.max(0,position-(starts[index]||0))
@@ -112,8 +118,22 @@ function App() {
   const voiceWaiting=!!voiceKey && voiceClip?.key!==voiceKey
   const voiceUrl=voiceClip?.key===voiceKey?voiceClip.url:undefined
   const voiceError=voiceClip?.key===voiceKey?voiceClip.error:undefined
-  const running=playing&&!voiceWaiting
+  const running=section==='edit'&&playing&&!voiceWaiting
   const filteredAssets=assets.filter(item=>(!favorites||item.favorite)&&item.name.toLowerCase().includes(query.toLowerCase()))
+
+  function navigate(next:Section) {
+    window.location.hash={generation:'geracao',library:'acervo',edit:'edicao'}[next]
+    setSection(next)
+    setPlaying(false)
+  }
+  useEffect(()=>{
+    function locationChanged(){
+      setSection(sectionFromLocation())
+      setPlaying(false)
+    }
+    window.addEventListener('hashchange',locationChanged)
+    return ()=>window.removeEventListener('hashchange',locationChanged)
+  },[])
 
   function alert(error:unknown) {setNotice(error instanceof Error?error.message:String(error))}
   function open(key:string, project:Project) {
@@ -144,7 +164,7 @@ function App() {
     return ()=>clearTimeout(timer)
   },[notice])
   useEffect(()=>{
-    if (!scene || scene.kind==='video') {setImageUrl(''); return}
+    if (section!=='edit'||!scene||scene.kind==='video') {setImageUrl(''); return}
     const controller=new AbortController()
     fetch('/api/preview',{
       method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
@@ -155,10 +175,10 @@ function App() {
       if (!controller.signal.aborted) setImageUrl(URL.createObjectURL(blob))
     }).catch(error=>{if(error.name!=='AbortError') alert(error)})
     return ()=>controller.abort()
-  },[data,index,Math.floor(localTime*5)])
+  },[section,data,index,Math.floor(localTime*5)])
   useEffect(()=>()=>{if(imageUrl) URL.revokeObjectURL(imageUrl)},[imageUrl])
   useEffect(()=>{
-    if (!voiceKey) return
+    if (section!=='edit'||!voiceKey) return
     const controller=new AbortController()
     let objectUrl=''
     const timer=setTimeout(async ()=>{
@@ -182,7 +202,7 @@ function App() {
       if(objectUrl) URL.revokeObjectURL(objectUrl)
       setVoiceClip(previous=>previous?.key===voiceKey?undefined:previous)
     }
-  },[voiceKey])
+  },[section,voiceKey])
   useEffect(()=>{
     if (!running) return
     let last=performance.now()
@@ -304,6 +324,7 @@ function App() {
     setPosition(scenes.slice(0,to).reduce((time,s)=>time+s.duration,0));setDragIndex(null);setPlaying(false)
   }
   useEffect(()=>{
+    if(section!=='edit')return
     const keyboard=(event:KeyboardEvent)=>{
       const element=event.target as HTMLElement
       if (['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(element?.tagName) || dialog) return
@@ -348,10 +369,10 @@ function App() {
     try {const items=await api<string[]>('models');setModels(items);setModel(items[0]||'');if(!items.length)alert('Instale um modelo no Ollama para começar.')}
     catch(error){alert(error)}
   }
-  async function generateVideo(){
+  async function generateVideo(request:VideoRequest){
     setBusy(true)
     try {
-      const result=await api<{id:string}>('generate/video',{prompt})
+      const result=await api<{id:string}>('generate/video',request)
       setVideoJob(result.id)
       await refreshJobs()
     } catch(error) {alert(error)}
@@ -362,6 +383,7 @@ function App() {
       const [generated,items]=await Promise.all([api<Project>('projects/'+key),api<Summary[]>('projects')])
       setProjects(items)
       open(key,generated)
+      navigate('edit')
       await refreshAssets()
     } catch(error) {alert(error)}
   }
@@ -431,18 +453,32 @@ function App() {
   return <div className="app" style={{'--dock':leftSize+'px','--inspect':rightSize+'px'} as React.CSSProperties}>
     <header className="top">
       <div className="brand"><span className="logo"><Layers3 size={20} strokeWidth={2.4}/></span><span>SaryEditor <b>AI</b></span></div>
-      <div className="project-switch"><FolderOpen size={15}/><select aria-label="Projeto aberto" value={id} onChange={e=>load(e.target.value)}>
+      <nav className="studio-nav" aria-label="Áreas do estúdio">
+        <button aria-current={section==='generation'?'page':undefined} onClick={()=>navigate('generation')}><Sparkles size={15}/> Geração</button>
+        <button aria-current={section==='library'?'page':undefined} onClick={()=>navigate('library')}><Archive size={15}/> Acervo</button>
+        <button aria-current={section==='edit'?'page':undefined} onClick={()=>navigate('edit')}><Scissors size={15}/> Edição</button>
+      </nav>
+      {section==='edit'&&<div className="project-switch"><FolderOpen size={15}/><select aria-label="Projeto aberto" value={id} onChange={e=>load(e.target.value)}>
         {!id&&<option value="">Abrindo…</option>}{projects.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
-      </select><ChevronDown size={13}/></div>
-      <div className="top-actions"><span className="saved"><span className={saved==='Salvo localmente'?'green-dot':'muted-dot'}/>{saved}</span>
+      </select><ChevronDown size={13}/></div>}
+      <div className="top-actions">{section==='edit'&&<span className="saved"><span className={saved==='Salvo localmente'?'green-dot':'muted-dot'}/>{saved}</span>}
         <button className="icon top-settings" title="Configurações" aria-label="Configurações" onClick={()=>setDialog('settings')}><Settings2 size={17}/></button>
-        <button className="primary export" onClick={()=>setDialog('export')} disabled={!scene}><Download size={16}/>Exportar</button>
+        {section==='edit'&&<button className="primary export" onClick={()=>setDialog('export')} disabled={!scene}><Download size={16}/>Exportar</button>}
       </div>
     </header>
-    <main className="workspace">
+    {section==='generation'?<GenerationStudio prompt={prompt} onPrompt={setPrompt}
+      jobs={videoJobs} selected={generatedVideo} onSelect={setVideoJob} onGenerate={generateVideo}
+      onCancel={key=>api('render/cancel',{id:key}).then(refreshJobs).catch(alert)}
+      onOpen={openGeneratedVideo} busy={busy}/>:section==='library'?<main className="generation" aria-label="Acervo">
+        <div className="generation-wrap">
+          <div className="generation-title"><Archive size={27}/><div><h1>Acervo</h1>
+            <p>Modelos, cenários e objetos criados no workspace.</p></div></div>
+          <ResourceLibrary active pageLayout/>
+        </div>
+      </main>:<main className="workspace">
       <nav className="rail" aria-label="Estúdios">
         {([
-          ['templates','Modelos',Layers3],['media','Mídia',FolderOpen],['prompt','Prompt',Sparkles],
+          ['templates','Modelos',Layers3],['media','Mídia',FolderOpen],['prompt','Roteiro',Sparkles],
           ['resources','Recursos',Archive],['code','Código',Code2],['voice','Voz',AudioLines],
         ] as const).map(([value,label,Icon])=><button key={value} className={dock===value?'rail-button active':'rail-button'} onClick={()=>switchDock(value)}>
           <Icon size={19}/><span>{label}</span></button>)}
@@ -479,23 +515,6 @@ function App() {
           onImport={(kind, resource)=>editScene({resources:{...scene.resources,[kind]:resource}})}/>
         {dock==='prompt'&&<div className="dock-content form">
           <label>Instruções<textarea rows={7} aria-label="Instruções do vídeo" placeholder="Ex.: uma aranha subindo em uma árvore com um passarinho olhando." value={prompt} onChange={e=>setPrompt(e.target.value)}/></label>
-          <button className="primary wide" disabled={busy||!prompt.trim()||generatingVideo}
-            onClick={generateVideo}><Film size={15}/> Gerar vídeo 3D</button>
-          <p className="muted">Animação procedural no Blender. Cena disponível: aranha subindo em uma árvore, com passarinho opcional.</p>
-          {generatedVideo&&<div className="asset form" role="status">
-            <strong>{generatedVideo.title}</strong>
-            <span>{generatedVideo.message}</span>
-            {generatingVideo&&<button className="secondary wide" onClick={()=>
-              api('render/cancel',{id:generatedVideo.id}).then(refreshJobs).catch(alert)}>Cancelar geração</button>}
-            {generatedVideo.status==='concluído'&&<>
-              <button className="secondary wide" onClick={()=>openGeneratedVideo(generatedVideo.id)}>
-                Abrir vídeo na linha do tempo
-              </button>
-              <a className="secondary resource-download" href={'/api/download/'+generatedVideo.id} download>
-                <Download size={15}/> Baixar MP4
-              </a>
-            </>}
-          </div>}
           <label>Modelo Ollama para roteiro<select value={model} onChange={e=>setModel(e.target.value)}><option value="">Selecione um modelo</option>{models.map(name=><option key={name}>{name}</option>)}</select></label>
           <button className="secondary wide" onClick={listModels}>Buscar modelos locais</button>
           <button className="secondary wide" disabled={busy||!model||!scene} onClick={suggestSceneResources}>
@@ -632,7 +651,7 @@ function App() {
           </div></div>
         </div>
       </section>
-    </main>
+    </main>}
     <footer><span><span className="green-dot"/> Workspace local</span><span>Motor procedural <i/> FFmpeg {diag ? (diag.tools.ffmpeg ? 'disponível' : 'ausente') : 'a verificar'}</span></footer>
     <input ref={mediaInput} type="file" hidden multiple accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.mkv,.wav,.mp3,.ogg,.flac,.m4a" onChange={e=>upload(e.target.files)}/>
     <input ref={codeInput} type="file" hidden accept=".js,.ts,.py,.json,.sary" onChange={async e=>{

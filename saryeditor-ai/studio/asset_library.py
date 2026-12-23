@@ -56,11 +56,11 @@ class Library:
         self.jobs = {}
         self.worker = None
 
-    def seed_quaternius(self, folder):
+    def seed_bundled(self, folder, provider):
         """Register the CC0 files distributed with this build without network requests."""
         for asset in json.loads((folder / "manifest.json").read_bytes()):
             identifier = providers.asset_id(asset["identifier"])
-            key = hashlib.sha256(("quaternius:" + identifier).encode()).hexdigest()[:32]
+            key = hashlib.sha256((provider + ":" + identifier).encode()).hexdigest()[:32]
             record = self.records / (key + ".json")
             if record.is_file():
                 continue
@@ -80,11 +80,33 @@ class Library:
             preview = folder / identifier / "preview.png"
             if preview.is_file():
                 shutil.copyfile(preview, self.previews / (key + ".png"))
-            write_json(record, {**asset, "id": key, "provider": "quaternius", "license": providers.CC0,
-                               "license_url": providers.PROVIDERS["quaternius"][1], "thumbnail": "",
+            write_json(record, {**asset, "id": key, "provider": provider, "license": providers.CC0,
+                               "license_url": providers.PROVIDERS[provider][1], "thumbnail": "",
                                "variant": {"key": "original-" + format_name, "resolution": "Original",
                                            "format": format_name, "size": sum(file["size"] for file in files)},
                                "files": files})
+
+    def add_generated(self, title, path):
+        content = path.read_bytes()
+        blob = hashlib.sha256(content).hexdigest()
+        key = blob[:32]
+        record = self.records / (key + ".json")
+        if record.is_file():
+            return key
+        target = self.blob(blob)
+        if not target.is_file():
+            with tempfile.TemporaryDirectory(dir=self.blobs, prefix="generated-") as staging:
+                temporary = Path(staging) / "file"
+                temporary.write_bytes(content)
+                temporary.replace(target)
+        write_json(record, {"id": key, "identifier": "generated-" + key, "provider": "saryeditor",
+                            "title": title, "kind": "model", "tags": ["procedural", title],
+                            "source": "", "thumbnail": "", "license": "Gerado no workspace", "license_url": "",
+                            "variant": {"key": "procedural-glb", "resolution": "Original",
+                                        "format": "glb", "size": len(content)},
+                            "files": [{"path": "modelo.glb", "blob": blob, "size": len(content),
+                                       "source": "", "md5": ""}]})
+        return key
 
     def get(self, key):
         if not isinstance(key, str) or not RESOURCE_ID.fullmatch(key):
